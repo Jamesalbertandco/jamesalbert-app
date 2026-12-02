@@ -77,7 +77,15 @@
     const b = document.getElementById('rsSend'); b.disabled = true; b.textContent = t('sending');
     const r = report(d), key = (window.LEVEL_TEST || {}).accessKey;
     let ok = false;
-    if (key) try {
+    // 1st choice: FormSubmit, which delivers straight to info@jamesalbert.it (same service as the registration form).
+    try {
+      const fs = Object.assign({_subject: r.subject, _template: 'table', _captcha: 'false'}, d.email ? {_replyto: d.email} : {}, r);
+      delete fs.subject;
+      const res = await fetch('https://formsubmit.co/ajax/info@jamesalbert.it', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(fs)});
+      const j = await res.json(); ok = j.success === true || j.success === 'true';
+    } catch(x) {}
+    // Backup: Web3Forms.
+    if (!ok && key) try {
       const payload = Object.assign({access_key:key, from_name:'jamesalbert app – Event RSVP'}, d.email ? {replyto:d.email} : {}, r);
       const res = await fetch('https://api.web3forms.com/submit', {method:'POST', headers:{'Content-Type':'application/json', Accept:'application/json'}, body: JSON.stringify(payload)});
       ok = !!(await res.json()).success;
