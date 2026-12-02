@@ -1,12 +1,14 @@
 // RSVP for Upcoming events (home page).
-// Tapping RSVP on an event card opens a small form (name & surname, phone, email, number of people).
-// Each reply is emailed to info@jamesalbert.it via Web3Forms (same access key as the level test),
+// Tapping RSVP on an event card opens a small form (name & surname, child's name, phone, email, number of people).
+// Each reply is emailed to info@jamesalbert.it via FormSubmit (Web3Forms as backup),
 // with the event name and date in the subject. If sending fails, the person can send it by email instead.
 (function(){
   const L = {
     title:   {en:"RSVP", it:"Conferma la presenza"},
     intro:   {en:"Let us know you're coming. Fill in a phone number or an email address (or both).", it:"Facci sapere che ci sarai. Inserisci un numero di telefono o un indirizzo email (o entrambi)."},
-    name:    {en:"Name and surname", it:"Nome e cognome"},
+    name:    {en:"Your name and surname", it:"Il tuo nome e cognome"},
+    child:   {en:"Name of your child (our student)", it:"Nome di tuo figlio/a (nostro studente)"},
+    childPh: {en:"More than one? Write all their names", it:"Più di uno? Scrivi tutti i nomi"},
     phone:   {en:"Phone number", it:"Numero di telefono"},
     email:   {en:"Email address", it:"Indirizzo email"},
     people:  {en:"How many people are coming?", it:"Quante persone parteciperanno?"},
@@ -14,6 +16,7 @@
     cancel:  {en:"Cancel", it:"Annulla"},
     sending: {en:"Sending…", it:"Invio in corso…"},
     errName: {en:"Please write your name and surname.", it:"Scrivi il tuo nome e cognome."},
+    errChild:{en:"Please write the name of your child who studies with us.", it:"Scrivi il nome di tuo figlio/a che studia con noi."},
     errCont: {en:"Please add a phone number or an email address.", it:"Aggiungi un numero di telefono o un indirizzo email."},
     errMail: {en:"Please check the email address.", it:"Controlla l'indirizzo email."},
     doneH:   {en:"Thank you!", it:"Grazie!"},
@@ -45,6 +48,7 @@
       <p>${esc(T(e.when))}</p>
       <p class="rs-intro">${esc(t('intro'))}</p>
       <label class="rs-f"><span>${esc(t('name'))}</span><input id="rsName" autocomplete="name" autocapitalize="words"></label>
+      <label class="rs-f"><span>${esc(t('child'))}</span><input id="rsChild" autocomplete="off" autocapitalize="words" placeholder="${esc(t('childPh'))}"></label>
       <label class="rs-f"><span>${esc(t('phone'))}</span><input id="rsPhone" type="tel" inputmode="tel" autocomplete="tel"></label>
       <label class="rs-f"><span>${esc(t('email'))}</span><input id="rsEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off"></label>
       <label class="rs-f"><span>${esc(t('people'))}</span><select id="rsPeople">${opts}</select></label>
@@ -56,14 +60,14 @@
 
   function data(){
     const v = id => document.getElementById(id).value.trim();
-    return { name: v('rsName'), phone: v('rsPhone'), email: v('rsEmail'), people: v('rsPeople') };
+    return { name: v('rsName'), child: v('rsChild'), phone: v('rsPhone'), email: v('rsEmail'), people: v('rsPeople') };
   }
   function report(d){
     const e = EV, ev = e.title.en || T(e.title);
     return {
-      subject: `RSVP: ${ev} – ${d.name} (${d.people} ${d.people === '1' ? 'person' : 'people'})`,
+      subject: `RSVP: ${ev} – ${d.name} for ${d.child} (${d.people} ${d.people === '1' ? 'person' : 'people'})`,
       event: ev, event_date: (e.when && e.when.en) || T(e.when),
-      name: d.name, phone: d.phone || '—', email: d.email || '—', number_of_people: d.people,
+      name: d.name, student: d.child, phone: d.phone || '—', email: d.email || '—', number_of_people: d.people,
       app_language: LANG === 'it' ? 'Italian' : 'English', sent: new Date().toLocaleString('en-GB')
     };
   }
@@ -71,6 +75,7 @@
   async function send(){
     const d = data(), err = document.getElementById('rsErr');
     if (d.name.length < 3) { err.textContent = t('errName'); return; }
+    if (d.child.length < 2) { err.textContent = t('errChild'); return; }
     if (!d.phone && !d.email) { err.textContent = t('errCont'); return; }
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = t('errMail'); return; }
     err.textContent = '';
