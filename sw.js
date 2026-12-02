@@ -6,7 +6,7 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 //  - MEDIA: pictures, fonts and practice audio that live on other sites (Squarespace, Google Fonts,
 //    jamesalbert.it/s/...). Saved the first time they're seen, so they also work with no internet.
 // Bump the version number after big changes so phones pick up the new files.
-const CACHE = 'ja-app-v110';
+const CACHE = 'ja-app-v111';
 const MEDIA = 'ja-media-v1';
 const MEDIA_MAX = 400; // most items kept in MEDIA; the oldest are removed first
 
@@ -57,7 +57,20 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 1. The app itself: show the saved copy straight away, refresh it in the background.
+  // 1a. Opening the app (a page): get the newest version from the internet first, so updates and
+  //     links such as ?rsvp=carols work straight away; use the saved copy if offline or after 4 seconds.
+  if (u.origin === location.origin && e.request.mode === 'navigate') {
+    e.respondWith(caches.open(CACHE).then(async c => {
+      const saved = () => c.match(e.request, { ignoreSearch: true }).then(h => h || c.match('/index.html'));
+      const net = fetch(e.request).then(r => { if (r.ok && r.status === 200) c.put(new URL(e.request.url).pathname, r.clone()); return r; });
+      const slow = new Promise(res => setTimeout(res, 4000)).then(saved);
+      try { return await Promise.race([net, slow.then(h => h || net)]); }
+      catch (err) { return (await saved()) || Response.error(); }
+    }));
+    return;
+  }
+
+  // 1. The app's other files: show the saved copy straight away, refresh it in the background.
   if (u.origin === location.origin) {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(e.request, { ignoreSearch: e.request.mode === 'navigate' });
