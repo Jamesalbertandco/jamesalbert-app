@@ -705,9 +705,9 @@ const CONFIG = {
       where:{en:"Venue to be confirmed", it:"Luogo da confermare"},
       note:{en:"Meet your child's teacher and hear how they're getting on", it:"Incontra l'insegnante di tuo figlio e scopri i suoi progressi"},
       img:"images/event-parents.jpg" },
-    { day:"19", mon:{en:"DEC", it:"DIC"},
+    { day:"19", mon:{en:"DEC", it:"DIC"}, id:"carols",
       title:{en:"Carols by Candlelight", it:"Carols by Candlelight"},
-      when:{en:"Saturday 19 December · Time to be confirmed", it:"Sabato 19 dicembre · Orario da confermare"},
+      when:{en:"Saturday 19 December · 18:00", it:"Sabato 19 dicembre · ore 18:00"},
       where:"Via Piave 2, San Michele al Tagliamento",
       note:{en:"Performed by the jamesalbert® children. Free entry · Parents and friends welcome", it:"Con i bambini di jamesalbert®. Ingresso libero · Genitori e amici sono i benvenuti"},
       img:"images/event-christmas.jpg" }
@@ -1392,6 +1392,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.data
   let seen = false;
   try { seen = localStorage.getItem('ja-welcomed') === '1'; } catch(e){}
   if (new URLSearchParams(location.search).has('welcome')) seen = false;
+  if (new URLSearchParams(location.search).has('rsvp')) seen = true;   // RSVP links (QR codes) go straight to the form
   const done = () => { w.classList.add('hide'); try { localStorage.setItem('ja-welcomed','1'); } catch(e){} };
   document.getElementById('wMember').addEventListener('click', done);
   document.getElementById('wExplore').onclick = done;
@@ -1432,6 +1433,12 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
   const hc = document.querySelector('header .crest');
   if (hc) { hc.style.cursor = 'pointer'; hc.onclick = () => { if (away) history.back(); else show(); }; }
   document.getElementById('wMember').addEventListener('click', leave);
+  // RSVP link, e.g. app.jamesalbert.it/?rsvp=carols (used by the QR code on the printed invite):
+  // skip the foyer and open the RSVP form for that event.
+  const rq = new URLSearchParams(location.search).get('rsvp');
+  const ri = rq ? (CONFIG.events || []).findIndex(e => e.id === rq) : -1;
+  if (ri >= 0) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
+    setTimeout(() => { if (window.rsvpOpen) rsvpOpen(ri); }, 300); }
 })();
 
 renderAll();
