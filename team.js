@@ -92,7 +92,7 @@ window.TEAM = [
       tag: "Children & Young Learners",
       card: "Extra lessons, support with schoolwork and exam preparation for children.",
       intro: "Eleonora joins jamesalbert® as an English teacher focused on children who need extra lessons and support with their English at school, as well as exam preparation. Italian, with an advanced C1 level of English, she has experience working with children and young adults, and understands first-hand the challenges Italian learners face.",
-      facts: [["Age","23"],["Nationality","Italian"],["English","C1 · Advanced"],["Focus","Extra support & exams"]],
+      facts: [["Nationality","Italian"],["English","C1 · Advanced"],["Focus","Extra support & exams"]],
       teachesTitle: "Eleonora teaches",
       teaches: ["Extra English Lessons","Support with Schoolwork","Exam Preparation","Grammar & Vocabulary","Children & Young Learners"],
       sections: [
@@ -105,7 +105,7 @@ window.TEAM = [
       tag: "Bambini e giovani studenti",
       card: "Lezioni extra, supporto scolastico e preparazione agli esami per bambini.",
       intro: "Eleonora entra a far parte di jamesalbert® come insegnante di inglese dedicata ai bambini che hanno bisogno di lezioni extra e di supporto per l'inglese a scuola, oltre che di preparazione agli esami. Italiana, con un livello di inglese avanzato C1, ha esperienza con bambini e giovani adulti e conosce in prima persona le difficoltà degli studenti italiani.",
-      facts: [["Età","23 anni"],["Nazionalità","Italiana"],["Inglese","C1 · Avanzato"],["Ambito","Supporto ed esami"]],
+      facts: [["Nazionalità","Italiana"],["Inglese","C1 · Avanzato"],["Ambito","Supporto ed esami"]],
       teachesTitle: "Eleonora insegna",
       teaches: ["Lezioni extra di inglese","Supporto scolastico","Preparazione esami","Grammatica e lessico","Bambini e giovani studenti"],
       sections: [
