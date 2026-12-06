@@ -86,6 +86,35 @@ window.TEAM = [
     }
   },
   {
+    id: "eleonora", img: "images/team/eleonora.jpg",
+    en: {
+      name: "Teacher Eleonora", role: "English Teacher · Extra Support & Exam Preparation",
+      tag: "Children & Young Learners",
+      card: "Extra lessons, support with schoolwork and exam preparation for children.",
+      intro: "Eleonora joins jamesalbert® as an English teacher focused on children who need extra lessons and support with their English at school, as well as exam preparation. Italian, with an advanced C1 level of English, she has experience working with children and young adults, and understands first-hand the challenges Italian learners face.",
+      facts: [["Nationality","Italian"],["English","C1 · Advanced"],["Focus","Extra support & exams"]],
+      teachesTitle: "Eleonora teaches",
+      teaches: ["Extra English Lessons","Support with Schoolwork","Exam Preparation","Grammar & Vocabulary","Children & Young Learners"],
+      sections: [
+        ["Experience", ["Eleonora has experience working with children and young adults. At jamesalbert® she helps children who need a little extra support, whether that means catching up with what they are doing in class, building confidence or preparing for an exam."]],
+        ["Approach", ["As an Italian who has reached an advanced level of English herself, Eleonora knows how the language is learnt step by step. She gives clear explanations, plenty of practice and lots of encouragement, so that children feel more confident in class and in their exams."]]
+      ]
+    },
+    it: {
+      name: "Teacher Eleonora", role: "Insegnante di inglese · Supporto e preparazione esami",
+      tag: "Bambini e giovani studenti",
+      card: "Lezioni extra, supporto scolastico e preparazione agli esami per bambini.",
+      intro: "Eleonora entra a far parte di jamesalbert® come insegnante di inglese dedicata ai bambini che hanno bisogno di lezioni extra e di supporto per l'inglese a scuola, oltre che di preparazione agli esami. Italiana, con un livello di inglese avanzato C1, ha esperienza con bambini e giovani adulti e conosce in prima persona le difficoltà degli studenti italiani.",
+      facts: [["Nazionalità","Italiana"],["Inglese","C1 · Avanzato"],["Ambito","Supporto ed esami"]],
+      teachesTitle: "Eleonora insegna",
+      teaches: ["Lezioni extra di inglese","Supporto scolastico","Preparazione esami","Grammatica e lessico","Bambini e giovani studenti"],
+      sections: [
+        ["Esperienza", ["Eleonora ha esperienza con bambini e giovani adulti. Da jamesalbert® aiuta i bambini che hanno bisogno di un supporto in più: per stare al passo con il programma scolastico, acquisire sicurezza o prepararsi a un esame."]],
+        ["Il suo metodo", ["Da italiana che ha raggiunto lei stessa un livello avanzato di inglese, Eleonora sa come si impara la lingua passo dopo passo. Offre spiegazioni chiare, tanta pratica e molto incoraggiamento, perché i bambini si sentano più sicuri in classe e agli esami."]]
+      ]
+    }
+  },
+  {
     id: "barbara", img: "images/team/barbara.jpg", noBook: true,
     en: {
       name: "Assistant Barbara", role: "Assistant · Staff & After-School Support",
