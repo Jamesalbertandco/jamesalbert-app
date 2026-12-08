@@ -22,6 +22,19 @@ window.HOMEWORK = {
   ] },
   C3: { teacher: "", codeHash: "2ff162b6fd045055f25ccc52281605d8f58db6a0646bb6226ead69769cffcd60", items: [] },
   TG: { teacher: "", codeHash: "217bbc082bdd733ae2336bb3bab01aaa30cbcbf703ea0a0bbbdbeaa0a52093a8", items: [
+    { date: "2026-12-08", both: true,
+      title: { en: "B2 First Writing – Mini Essay Practice (for Ines)", it: "B2 First Writing – Mini Essay Practice (per Ines)" },
+      note:  { en: "Part 1: watch the four videos in order. Part 2: download the worksheet, choose ONE topic and practise writing a mini essay of 50–80 words using the phrase bank. In class you will write it on your own and we will mark it together.",
+               it: "Parte 1: guarda i quattro video in ordine. Parte 2: scarica la scheda, scegli UN argomento ed esercitati a scrivere un mini essay di 50–80 parole usando le frasi utili. In classe lo scriverai da sola e lo correggeremo insieme." },
+      due:   { en: "Due for class: Monday 15 December", it: "Per la lezione di lunedì 15 dicembre" },
+      image: "/homework/TG/2026-12-08-b2-mini-essay.jpg",
+      videos: [
+        { t: { en: "1. The B2 First Essay", it: "1. Il B2 First Essay" }, src: "/homework/TG/2026-12-08-b2-1-essay.mp4", poster: "/homework/TG/2026-12-08-b2-1-essay-poster.jpg" },
+        { t: { en: "2. The Introduction", it: "2. L'introduzione" }, src: "/homework/TG/2026-12-08-b2-2-intro.mp4", poster: "/homework/TG/2026-12-08-b2-2-intro-poster.jpg" },
+        { t: { en: "3. The Body Paragraph", it: "3. Il paragrafo centrale" }, src: "/homework/TG/2026-12-08-b2-3-body.mp4", poster: "/homework/TG/2026-12-08-b2-3-body-poster.jpg" },
+        { t: { en: "4. The Conclusion", it: "4. La conclusione" }, src: "/homework/TG/2026-12-08-b2-4-conclusion.mp4", poster: "/homework/TG/2026-12-08-b2-4-conclusion-poster.jpg" }
+      ],
+      file:  "/homework/TG/2026-12-08-b2-mini-essay-practice.pdf" },
       { date: "2026-10-30",
         title: { en: "Homework 1 – Opposite Words", it: "Compiti 1 – Parole opposte" },
         note:  { en: "Choose 10 words from the list, look up their meaning and write one sentence in English for each word.", it: "Scegli 10 parole dalla lista, cerca il loro significato e scrivi una frase in inglese per ciascuna parola." },
