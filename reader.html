@@ -20,7 +20,8 @@
   header img{width:38px;height:38px;border-radius:50%;background:#fff}
   #stage{position:relative;display:flex;align-items:center;justify-content:center}
   #book{box-shadow:0 18px 50px rgba(0,0,0,.45)}
-  #book img{-webkit-user-drag:none;pointer-events:none}
+  #book img{-webkit-user-drag:none;pointer-events:none;width:100%;height:100%;display:block}
+  #book .pg{background:#fff;overflow:hidden}
   .bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:12px 0 calc(env(safe-area-inset-bottom) + 14px)}
   .bar button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
   .bar button:disabled{opacity:.3}
@@ -101,7 +102,10 @@ function build() {
     showCover: true, usePortrait: portrait, maxShadowOpacity: 0.45,
     mobileScrollSupport: false, flippingTime: 700, drawShadow: true
   });
-  pf.loadFromImages(Array.from({length: B.pages}, (_, i) => `books/${id}/p-${i + 1}.jpg`));
+  // Pages as real <img> elements (not a canvas), so text stays sharp on high-resolution phone screens.
+  const bookEl = document.getElementById('book');
+  bookEl.innerHTML = Array.from({length: B.pages}, (_, i) => `<div class="pg"><img src="books/${id}/p-${i + 1}.jpg" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ''}></div>`).join('');
+  pf.loadFromHTML(bookEl.querySelectorAll('.pg'));
   pf.on('init', update);
   pf.on('flip', () => { update(); document.getElementById('hint').style.opacity = 0; });
   // Sound as the page starts to move (button, tap, swipe or drag).
