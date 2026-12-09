@@ -1401,6 +1401,7 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.data
   try { seen = localStorage.getItem('ja-welcomed') === '1'; } catch(e){}
   if (new URLSearchParams(location.search).has('welcome')) seen = false;
   if (new URLSearchParams(location.search).has('rsvp')) seen = true;   // RSVP links (QR codes) go straight to the form
+  if (new URLSearchParams(location.search).has('register')) seen = true;   // registration links go straight to the form
   const done = () => { w.classList.add('hide'); try { localStorage.setItem('ja-welcomed','1'); } catch(e){} };
   document.getElementById('wMember').addEventListener('click', done);
   document.getElementById('wExplore').onclick = done;
@@ -1447,6 +1448,9 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
   const ri = rq ? (CONFIG.events || []).findIndex(e => e.id === rq) : -1;
   if (ri >= 0) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
     setTimeout(() => { if (window.rsvpOpen) rsvpOpen(ri); }, 300); }
+  // Registration link for parents: app.jamesalbert.it/?register opens the registration form.
+  if (new URLSearchParams(location.search).has('register')) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
+    setTimeout(() => go('register'), 300); }
 })();
 
 renderAll();
