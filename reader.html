@@ -27,16 +27,23 @@
   .bar button:disabled{opacity:.3}
   #count{min-width:70px;text-align:center;font-size:14px;opacity:.85}
   .hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12.5px;opacity:.7;transition:opacity .6s}
+  #zoom{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;display:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+  #zoom.on{display:block}
+  #zoom img{width:180%;max-width:none;display:block}
+  @media (min-width:900px){#zoom img{width:100%}}
+  #zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
 </style>
 </head>
 <body oncontextmenu="return false">
 <header>
   <button id="back" aria-label="Back">‹</button>
   <div class="t"><b id="title"></b><small id="sub">jamesalbert® Library</small></div>
+  <button id="zbtn" aria-label="Zoom">🔍</button>
   <button id="snd" aria-label="Sound on/off">🔊</button>
   <img src="images/crest-176.png" alt="">
 </header>
 <div id="stage"><div id="book"></div><div class="hint" id="hint">Swipe or tap the page corner to turn</div></div>
+<div id="zoom"><button aria-label="Close">✕</button><img alt=""></div>
 <div class="bar">
   <button id="prev" aria-label="Previous page">‹</button>
   <span id="count"></span>
@@ -84,6 +91,13 @@ function playFlip() {
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { loadSound(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, {once: true, passive: true}));
 sndBtn.onclick = () => { soundOn = !soundOn; localStorage.setItem('ja-flip-sound', soundOn ? 'on' : 'off'); setBtn(); if (soundOn) playFlip(); };
 
+const pageUrl = i => `books/${id}/p-${i + 1}.jpg${B.v ? '?v=' + B.v : ''}`;
+
+// Zoom: open the current page full size; scroll and pinch to read the small print.
+const zoomBox = document.getElementById('zoom');
+document.getElementById('zbtn').onclick = () => { zoomBox.querySelector('img').src = pageUrl(pf.getCurrentPageIndex()); zoomBox.classList.add('on'); zoomBox.scrollTo(0, 0); };
+zoomBox.querySelector('button').onclick = () => zoomBox.classList.remove('on');
+
 // Size the book to fit the screen: one page on a phone held upright, an open double page otherwise.
 const stage = document.getElementById('stage');
 let pf;
@@ -104,7 +118,7 @@ function build() {
   });
   // Pages as real <img> elements (not a canvas), so text stays sharp on high-resolution phone screens.
   const bookEl = document.getElementById('book');
-  bookEl.innerHTML = Array.from({length: B.pages}, (_, i) => `<div class="pg"><img src="books/${id}/p-${i + 1}.jpg" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ''}></div>`).join('');
+  bookEl.innerHTML = Array.from({length: B.pages}, (_, i) => `<div class="pg"><img src="${pageUrl(i)}" alt="" decoding="async"${i > 3 ? ' loading="lazy"' : ''}></div>`).join('');
   pf.loadFromHTML(bookEl.querySelectorAll('.pg'));
   pf.on('init', update);
   pf.on('flip', () => { update(); document.getElementById('hint').style.opacity = 0; });
@@ -122,7 +136,7 @@ build();
 let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 300); });
 prev.onclick = () => pf.flipPrev();
 next.onclick = () => pf.flipNext();
-document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); if (e.key === 'Escape') close(); });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); if (e.key === 'Escape') { if (zoomBox.classList.contains('on')) zoomBox.classList.remove('on'); else close(); } });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 5000);
 </script>
 </body>
