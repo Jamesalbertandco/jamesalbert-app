@@ -426,7 +426,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_01_Adjectives_and_Adverbs/",
+  "flip": "b1-01-adjectives-and-adverbs",
+  "link": "reader.html?book=b1-01-adjectives-and-adverbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -441,7 +442,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_02_Articles/",
+  "flip": "b1-02-articles",
+  "link": "reader.html?book=b1-02-articles",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -456,7 +458,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_03_Gerund_and_Infinitive/",
+  "flip": "b1-03-gerund-and-infinitive",
+  "link": "reader.html?book=b1-03-gerund-and-infinitive",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -471,7 +474,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_04_IF_Clauses/",
+  "flip": "b1-04-if-clauses",
+  "link": "reader.html?book=b1-04-if-clauses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -486,7 +490,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_05_Modal_Verbs/",
+  "flip": "b1-05-modal-verbs",
+  "link": "reader.html?book=b1-05-modal-verbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -501,7 +506,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_06_Passive_Voice/",
+  "flip": "b1-06-passive-voice",
+  "link": "reader.html?book=b1-06-passive-voice",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -516,7 +522,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_07_Prepositions/",
+  "flip": "b1-07-prepositions",
+  "link": "reader.html?book=b1-07-prepositions",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -531,7 +538,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_08_Quantifiers/",
+  "flip": "b1-08-quantifiers",
+  "link": "reader.html?book=b1-08-quantifiers",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -546,7 +554,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_09_Question_Tags_and_Questions/",
+  "flip": "b1-09-question-tags-and-questions",
+  "link": "reader.html?book=b1-09-question-tags-and-questions",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -561,7 +570,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_10_Relative_Clauses/",
+  "flip": "b1-10-relative-clauses",
+  "link": "reader.html?book=b1-10-relative-clauses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -576,7 +586,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_11_Reported_Speech/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -591,7 +602,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_12_Tenses/",
+  "flip": "b1-12-tenses",
+  "link": "reader.html?book=b1-12-tenses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -606,7 +618,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_13_Tenses_B/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -621,7 +634,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_14_Word_Formation_and_Word_Order/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -636,7 +650,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_15_Email_Writing/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -651,7 +666,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_16_Phrasal_Verbs/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -794,7 +810,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_01_Adjectives_and_Adverbs/",
+  "flip": "b1-01-adjectives-and-adverbs",
+  "link": "reader.html?book=b1-01-adjectives-and-adverbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -809,7 +826,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_02_Articles/",
+  "flip": "b1-02-articles",
+  "link": "reader.html?book=b1-02-articles",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -824,7 +842,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_03_Gerund_and_Infinitive/",
+  "flip": "b1-03-gerund-and-infinitive",
+  "link": "reader.html?book=b1-03-gerund-and-infinitive",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -839,7 +858,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_04_IF_Clauses/",
+  "flip": "b1-04-if-clauses",
+  "link": "reader.html?book=b1-04-if-clauses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -854,7 +874,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_05_Modal_Verbs/",
+  "flip": "b1-05-modal-verbs",
+  "link": "reader.html?book=b1-05-modal-verbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -869,7 +890,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_06_Passive_Voice/",
+  "flip": "b1-06-passive-voice",
+  "link": "reader.html?book=b1-06-passive-voice",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -884,7 +906,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_07_Prepositions/",
+  "flip": "b1-07-prepositions",
+  "link": "reader.html?book=b1-07-prepositions",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -899,7 +922,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_08_Quantifiers/",
+  "flip": "b1-08-quantifiers",
+  "link": "reader.html?book=b1-08-quantifiers",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -914,7 +938,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_09_Question_Tags_and_Questions/",
+  "flip": "b1-09-question-tags-and-questions",
+  "link": "reader.html?book=b1-09-question-tags-and-questions",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -929,7 +954,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_10_Relative_Clauses/",
+  "flip": "b1-10-relative-clauses",
+  "link": "reader.html?book=b1-10-relative-clauses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -944,7 +970,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_11_Reported_Speech/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -959,7 +986,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_12_Tenses/",
+  "flip": "b1-12-tenses",
+  "link": "reader.html?book=b1-12-tenses",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -974,7 +1002,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_13_Tenses_B/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -989,7 +1018,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_14_Word_Formation_and_Word_Order/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1004,7 +1034,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_15_Email_Writing/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1019,7 +1050,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "link": "https://books.jamesalbert.it/books/B1_16_Phrasal_Verbs/",
+  "soon": true,
+  "link": "",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"

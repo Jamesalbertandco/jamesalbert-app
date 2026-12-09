@@ -301,6 +301,9 @@
   .news p{font-size:13px;color:var(--muted)}
   .list{display:flex;flex-direction:column;gap:10px}
   .row.trial{border:2px solid var(--gold);background:#fffaf0}
+  .rdov{position:fixed;inset:0;z-index:10000;background:#0c1b3e;display:none}
+  .rdov.on{display:block}
+  .rdov iframe{width:100%;height:100%;border:0;display:block}
   .bkov{position:fixed;inset:0;z-index:9999;background:var(--white);display:none;flex-direction:column}
   .bkov.on{display:flex}
   .bkov .bar{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--navy);color:#fff}
@@ -1240,6 +1243,7 @@ function renderHub(){
 function hubOpen(i){
   const m = ((window.HUB||{})[HWC]||{material:[]}).material[i]; if (!m) return;
   if (m.type === 'flash') { fcOpen(m.deck); return; }
+  if (m.flip) { openReader(m.flip); return; }
   if (m.type === 'pdf') { window.open(m.link, '_blank'); return; }
   document.getElementById('vidFrame').src = vimeoEmbed(m.vimeo);
   document.getElementById('vidT').textContent = m.title;
@@ -1464,9 +1468,13 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && location.h
   addEventListener('online', upd); addEventListener('offline', upd); upd();
 })();
 </script>
+<div class="rdov" id="rdov"><iframe id="rdfr" title="Reader" allow="autoplay"></iframe></div>
 <div class="bkov" id="bkov"><div class="bar"><button onclick="closeBook()">‹ Back</button><b id="bkttl">Book a lesson</b><a id="bkext" href="#" target="_blank" rel="noopener">Open in browser</a></div><iframe id="bkfr" title="Booking" loading="lazy" allow="payment *"></iframe></div>
 <script>
 function openBook(u,t){document.getElementById('bkttl').textContent=t||(typeof LANG!=='undefined'&&LANG==='it'?'Prenota una lezione':'Book a lesson');document.getElementById('bkfr').src=u;document.getElementById('bkext').href=u;document.getElementById('bkov').classList.add('on')}
+function openReader(id){var f=document.getElementById('rdfr');f.src='reader.html?book='+encodeURIComponent(id)+'&lang='+(typeof LANG!=='undefined'?LANG:'en');document.getElementById('rdov').classList.add('on');try{HWA.pause()}catch(e){}}
+function closeReader(){document.getElementById('rdov').classList.remove('on');document.getElementById('rdfr').src='about:blank'}
+addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ja==='closeReader')closeReader()});
 function closeBook(){document.getElementById('bkov').classList.remove('on');document.getElementById('bkfr').src='about:blank'}
 </script>
 <script>

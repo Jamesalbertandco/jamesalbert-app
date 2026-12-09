@@ -31,7 +31,8 @@
 <body oncontextmenu="return false">
 <header>
   <button id="back" aria-label="Back">‹</button>
-  <div class="t"><b id="title">The Red Ball</b><small>jamesalbert® Library</small></div>
+  <div class="t"><b id="title"></b><small id="sub">jamesalbert® Library</small></div>
+  <button id="snd" aria-label="Sound on/off">🔊</button>
   <img src="images/crest-176.png" alt="">
 </header>
 <div id="stage"><div id="book"></div><div class="hint" id="hint">Swipe or tap the page corner to turn</div></div>
@@ -41,45 +42,83 @@
   <button id="next" aria-label="Next page">›</button>
 </div>
 <script src="lib/page-flip.browser.js"></script>
+<script src="books.js"></script>
 <script>
-// jamesalbert Library reader (test). Books are folders of page images: books/<id>/p-1.jpg …
-const BOOKS = {
-  'red-ball': { title: 'The Red Ball', pages: 7, w: 595, h: 842 }
-};
+// jamesalbert® flipbook reader. Books are folders of page images listed in books.js: books/<id>/p-1.jpg …
 const id = new URLSearchParams(location.search).get('book') || 'red-ball';
-const B = BOOKS[id];
+const B = (window.READER_BOOKS || {})[id];
+const IT = /^it/.test((new URLSearchParams(location.search).get('lang')) || (localStorage.getItem('ja-lang') || navigator.language || ''));
+const framed = window.parent !== window;
+const close = () => framed ? parent.postMessage({ja: 'closeReader'}, '*') : (history.length > 1 ? history.back() : (location.href = '/'));
+document.getElementById('back').onclick = close;
+if (!B) { document.getElementById('title').textContent = IT ? 'Libro non trovato' : 'Book not found'; throw 0; }
 document.getElementById('title').textContent = B.title;
-document.title = B.title + ' · jamesalbert® Library';
-document.getElementById('back').onclick = () => history.length > 1 ? history.back() : (location.href = 'preview.html');
+document.getElementById('sub').textContent = B.sub || 'jamesalbert® Library';
+document.title = B.title + ' · jamesalbert®';
+document.getElementById('hint').textContent = IT ? 'Scorri o tocca l’angolo della pagina per girarla' : 'Swipe or tap the page corner to turn';
+
+// Page-turn sound (Web Audio for instant playback; plain <audio> as fallback). Remembered on/off.
+const sndBtn = document.getElementById('snd');
+let soundOn = localStorage.getItem('ja-flip-sound') !== 'off', ctx = null, buf = null, fallback = null;
+const setBtn = () => { sndBtn.textContent = soundOn ? '🔊' : '🔇'; sndBtn.style.opacity = soundOn ? 1 : .6; };
+setBtn();
+function loadSound() {
+  if (ctx) return;
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    fetch('audio/page-flip.mp3').then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a, b => buf = b)).catch(() => {});
+  } catch (e) { fallback = new Audio('audio/page-flip.mp3'); }
+}
+function playFlip() {
+  if (!soundOn) return;
+  loadSound();
+  if (ctx && buf) {
+    if (ctx.state === 'suspended') ctx.resume();
+    const s = ctx.createBufferSource(), g = ctx.createGain();
+    s.buffer = buf; s.playbackRate.value = 0.92 + Math.random() * 0.16; g.gain.value = 0.85;
+    s.connect(g).connect(ctx.destination); s.start();
+  } else { (fallback || (fallback = new Audio('audio/page-flip.mp3'))).currentTime = 0; fallback.play().catch(() => {}); }
+}
+// Browsers only allow sound after the first touch, so unlock it then.
+['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { loadSound(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, {once: true, passive: true}));
+sndBtn.onclick = () => { soundOn = !soundOn; localStorage.setItem('ja-flip-sound', soundOn ? 'on' : 'off'); setBtn(); if (soundOn) playFlip(); };
 
 // Size the book to fit the screen: one page on a phone held upright, an open double page otherwise.
 const stage = document.getElementById('stage');
-const headerH = document.querySelector('header').offsetHeight, barH = document.querySelector('.bar').offsetHeight;
-const availH = window.innerHeight - headerH - barH - 16, availW = window.innerWidth - 20;
-const portrait = availW / availH < 1.1;
-let pageH = availH, pageW = pageH * B.w / B.h;
-const spreadW = portrait ? pageW : pageW * 2;
-if (spreadW > availW) { const k = availW / spreadW; pageW *= k; pageH *= k; }
-stage.style.height = availH + 'px';
-
-const pf = new St.PageFlip(document.getElementById('book'), {
-  width: Math.round(pageW), height: Math.round(pageH), size: 'fixed',
-  showCover: true, usePortrait: portrait, maxShadowOpacity: 0.45,
-  mobileScrollSupport: false, flippingTime: 800, drawShadow: true
-});
-pf.loadFromImages(Array.from({length: B.pages}, (_, i) => `books/${id}/p-${i + 1}.jpg`));
-
+let pf;
+function build() {
+  const headerH = document.querySelector('header').offsetHeight, barH = document.querySelector('.bar').offsetHeight;
+  const availH = window.innerHeight - headerH - barH - 16, availW = window.innerWidth - 20;
+  const portrait = availW / availH < 1.1;
+  let pageH = availH, pageW = pageH * B.w / B.h;
+  const spreadW = portrait ? pageW : pageW * 2;
+  if (spreadW > availW) { const k = availW / spreadW; pageW *= k; pageH *= k; }
+  stage.style.height = availH + 'px';
+  const start = pf ? pf.getCurrentPageIndex() : 0;
+  if (pf) { pf.destroy(); stage.insertAdjacentHTML('afterbegin', '<div id="book"></div>'); }
+  pf = new St.PageFlip(document.getElementById('book'), {
+    width: Math.round(pageW), height: Math.round(pageH), size: 'fixed', startPage: start,
+    showCover: true, usePortrait: portrait, maxShadowOpacity: 0.45,
+    mobileScrollSupport: false, flippingTime: 700, drawShadow: true
+  });
+  pf.loadFromImages(Array.from({length: B.pages}, (_, i) => `books/${id}/p-${i + 1}.jpg`));
+  pf.on('init', update);
+  pf.on('flip', () => { update(); document.getElementById('hint').style.opacity = 0; });
+  // Sound as the page starts to move (button, tap, swipe or drag).
+  let lastState = 'read';
+  pf.on('changeState', e => { if (e.data === 'flipping' && lastState !== 'flipping') playFlip(); lastState = e.data; });
+}
 const count = document.getElementById('count'), prev = document.getElementById('prev'), next = document.getElementById('next');
-const update = () => {
+function update() {
   const i = pf.getCurrentPageIndex(), n = pf.getPageCount();
   count.textContent = `${i + 1} / ${n}`;
   prev.disabled = i === 0; next.disabled = i >= n - 1;
-};
-pf.on('init', update);
-pf.on('flip', () => { update(); document.getElementById('hint').style.opacity = 0; });
+}
+build();
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 300); });
 prev.onclick = () => pf.flipPrev();
 next.onclick = () => pf.flipNext();
-document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); });
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); if (e.key === 'Escape') close(); });
 setTimeout(() => document.getElementById('hint').style.opacity = 0, 5000);
 </script>
 </body>
