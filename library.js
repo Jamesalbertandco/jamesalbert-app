@@ -1813,7 +1813,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Colours · Outdoor activities",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/c9e4bd5f-8ca5-4bff-9b44-2d25e4490419/The+Red+Kite_+Fun+with+Leo+and+Mia.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/tret/"
+  "flip":"red-kite","link": "https://books.jamesalbert.it/books/tret/"
  },
  {
   "classes": [
@@ -1827,7 +1827,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Nature · Questions",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/1623740c-634a-4d6e-bdf5-3ffb6d8f6f40/The+Garden+Mystery_+Fun+with+Tom+and+Lucy.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/vpls/"
+  "flip":"garden-mystery","link": "https://books.jamesalbert.it/books/vpls/"
  },
  {
   "classes": [
@@ -1841,7 +1841,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Questions · Places",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/2b6b4517-2166-414f-bd4b-7dd5a5f31d6c/Tom+and+Lucy+Search+for+Pip.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/Book-2-2/"
+  "flip":"where-is-pip","link": "https://books.jamesalbert.it/books/Book-2-2/"
  },
  {
   "classes": [
@@ -1855,7 +1855,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Daily routines · Family",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/e224ae6a-6325-4066-9191-8baa1b389e65/Tom+and+Lucy_+A+Day+at+Home.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/Book-1/"
+  "flip":"day-at-home","link": "https://books.jamesalbert.it/books/Book-1/"
  },
  {
   "classes": [
@@ -1869,7 +1869,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Geography · Nature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/68d6ca21-75ef-4efb-8bc9-ac4cdb0cfd58/Summer+in+the+Arctic.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/Summer-in-the-Arctic/"
+  "flip":"summer-in-the-arctic","link": "https://books.jamesalbert.it/books/Summer-in-the-Arctic/"
  },
  {
   "classes": [
@@ -1885,7 +1885,7 @@ window.LIBRARY = [
   },
   "focus": "Rhymes · Pronunciation · Vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/dd2320e5-c188-42f5-819e-cfe1bebcdfbf/The+Tales+of+Mother+Goose+Cover.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/fngf/"
+  "flip":"mother-goose","link": "https://books.jamesalbert.it/books/fngf/"
  },
  {
   "classes": [

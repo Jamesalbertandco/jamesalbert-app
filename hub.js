@@ -586,8 +586,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-11-reported-speech",
+  "link": "reader.html?book=b1-11-reported-speech",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -618,8 +618,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-13-tenses-b",
+  "link": "reader.html?book=b1-13-tenses-b",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -634,8 +634,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-14-word-formation-and-word-order",
+  "link": "reader.html?book=b1-14-word-formation-and-word-order",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -650,8 +650,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-15-email-writing",
+  "link": "reader.html?book=b1-15-email-writing",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -666,8 +666,8 @@ window.HUB.TG = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-16-phrasal-verbs",
+  "link": "reader.html?book=b1-16-phrasal-verbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -970,8 +970,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-11-reported-speech",
+  "link": "reader.html?book=b1-11-reported-speech",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1002,8 +1002,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-13-tenses-b",
+  "link": "reader.html?book=b1-13-tenses-b",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1018,8 +1018,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-14-word-formation-and-word-order",
+  "link": "reader.html?book=b1-14-word-formation-and-word-order",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1034,8 +1034,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-15-email-writing",
+  "link": "reader.html?book=b1-15-email-writing",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"
@@ -1050,8 +1050,8 @@ window.HUB.AD = { flash: window.HUB.C2.flash, material: [
    "it": "Consulta il booklet di grammatica e ripassa le regole e gli esempi in inglese.",
    "en": "Open the grammar booklet to review the rules and examples in English."
   },
-  "soon": true,
-  "link": "",
+  "flip": "b1-16-phrasal-verbs",
+  "link": "reader.html?book=b1-16-phrasal-verbs",
   "cta": {
    "it": "Apri il booklet →",
    "en": "Open the booklet →"

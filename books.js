@@ -94,5 +94,93 @@ window.READER_BOOKS = {
   "w": 1976,
   "h": 2800,
   "v": 3
+ },
+ "b1-11-reported-speech": {
+  "title": "Reported Speech",
+  "sub": "B1 Grammar · Booklet 11",
+  "pages": 22,
+  "w": 1976,
+  "h": 2800,
+  "v": 3
+ },
+ "b1-13-tenses-b": {
+  "title": "Tenses B",
+  "sub": "B1 Grammar · Booklet 13",
+  "pages": 16,
+  "w": 1976,
+  "h": 2800,
+  "v": 3
+ },
+ "b1-14-word-formation-and-word-order": {
+  "title": "Word Formation and Word Order",
+  "sub": "B1 Grammar · Booklet 14",
+  "pages": 14,
+  "w": 1976,
+  "h": 2800,
+  "v": 3
+ },
+ "b1-15-email-writing": {
+  "title": "Email Writing",
+  "sub": "B1 Grammar · Booklet 15",
+  "pages": 12,
+  "w": 1976,
+  "h": 2800,
+  "v": 3
+ },
+ "b1-16-phrasal-verbs": {
+  "title": "Phrasal Verbs",
+  "sub": "B1 Grammar · Booklet 16",
+  "pages": 9,
+  "w": 1976,
+  "h": 2800,
+  "v": 3
+ },
+ "red-kite": {
+  "title": "The Red Kite",
+  "sub": "jamesalbert® Early Readers",
+  "pages": 17,
+  "w": 1295,
+  "h": 2200,
+  "v": 3
+ },
+ "garden-mystery": {
+  "title": "The Garden Mystery",
+  "sub": "jamesalbert® Early Readers",
+  "pages": 16,
+  "w": 1293,
+  "h": 2200,
+  "v": 3
+ },
+ "where-is-pip": {
+  "title": "Where Is Pip?",
+  "sub": "jamesalbert® Early Readers",
+  "pages": 29,
+  "w": 1558,
+  "h": 2200,
+  "v": 3
+ },
+ "day-at-home": {
+  "title": "Tom and Lucy: A Day at Home",
+  "sub": "jamesalbert® Early Readers",
+  "pages": 33,
+  "w": 1557,
+  "h": 2200,
+  "v": 3
+ },
+ "summer-in-the-arctic": {
+  "title": "Summer in the Arctic",
+  "sub": "jamesalbert® Library",
+  "pages": 20,
+  "w": 1939,
+  "h": 2200,
+  "v": 3
+ },
+ "mother-goose": {
+  "title": "The Tales of Mother Goose",
+  "sub": "jamesalbert® Library",
+  "pages": 66,
+  "w": 1467,
+  "h": 2200,
+  "v": 3
  }
 };
