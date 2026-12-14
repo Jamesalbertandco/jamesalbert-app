@@ -1227,7 +1227,7 @@ function renderPv(){
       return `<div class="pvi${done ? ' done' : ''}"><div class="dt"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString(loc, {month:'short'}).replace('.',''))}</small></div>
       <div class="bd"><div class="lb">${esc(it.teacher || me.teacher)} · ${esc(short)}${it.date > seen && !done ? `<span class="new">${esc(T(TEXT.hwNew))}</span>` : ''}</div>
         <h3>${esc(pvTx(it.title))}</h3>${it.note ? `<p>${esc(pvTx(it.note))}</p>` : ''}${it.due ? `<p><b>📅 ${esc(pvTx(it.due))}</b></p>` : ''}
-        ${it.video ? `<video src="${esc(it.video)}" controls playsinline preload="metadata"></video>` : it.videoSoon ? `<p class="soonv">🎬 ${esc(T(TEXT.pvVidSoon))}</p>` : ''}
+        ${it.video ? `<video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ''} controls playsinline preload="metadata"></video>` : it.videoSoon ? `<p class="soonv">🎬 ${esc(T(TEXT.pvVidSoon))}</p>` : ''}
         ${it.audio ? `<audio src="${esc(it.audio)}" controls preload="none" style="width:100%;margin-bottom:10px"></audio>` : ''}
         <div class="acts">${it.file ? `<button class="p" onclick="pdfOpen(${JSON.stringify(it.file).replace(/"/g,'&quot;')}, ${JSON.stringify(pvTx(it.title)).replace(/"/g,'&quot;')})">📄 ${esc(T(TEXT.pvOpen))}</button>` : ''}
           <button class="tick${done ? ' on' : ''}" onclick="pvTick(${i})">${done ? '✓ ' + esc(T(TEXT.pvDone)) : esc(T(TEXT.pvMark))}</button></div>
@@ -1553,7 +1553,7 @@ function setLang(l){
 
 function go(id, f){
   if (window.HWA && !HWA.paused) HWA.pause();
-  document.querySelectorAll('.hwv video').forEach(v => v.pause());
+  document.querySelectorAll('.hwv video, .pvi video').forEach(v => v.pause());
   if (id === 'library') { filter = f || 'All'; renderLib(); }
   if (id === 'article') { ART = f || ART; renderArticle(); }
   if (id === 'hwClass') renderHwClass();
