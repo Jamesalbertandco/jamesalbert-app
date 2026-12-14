@@ -15,7 +15,8 @@ const tx = (x, l) => typeof x === 'string' ? x : (x[l] || x.en);
     const st = (after.students || {})[it.student] || {}, first = st.first || '';
     const body = {
       app_id: APP,
-      filters: [{ field: 'tag', key: 'pv', relation: '=', value: it.student }],
+      // Each phone has a tag per student it follows (pv_<id> = 1), so a parent with two children gets both.
+      filters: [{ field: 'tag', key: 'pv_' + it.student, relation: '=', value: '1' }, { operator: 'OR' }, { field: 'tag', key: 'pv', relation: '=', value: it.student }],
       headings: { en: `New homework for ${first}`, it: `Nuovi compiti per ${first}` },
       contents: { en: `${it.teacher}: ${tx(it.title, 'en')}`, it: `${it.teacher}: ${tx(it.title, 'it')}` },
       url: 'https://app.jamesalbert.it/?pv'

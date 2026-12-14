@@ -136,6 +136,8 @@
   .hwk .back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--navy);font:600 13px Poppins,sans-serif;padding:0 0 8px;cursor:pointer}
   .pvh{font:600 11px Poppins,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted,#777);margin:26px 2px 10px}
   .pvrow .ic{background:var(--navy);color:#fff}
+  .pvadd{border:1.5px dashed #cfd5e0;box-shadow:none}
+  .pvadd .ic{background:#eef1f6;color:var(--navy)}
   .pvk .who{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px;margin:4px 0 16px}
   .pvk .who .av{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font:600 20px 'Playfair Display',serif}
   .pvk .who b{display:block;font:600 19px 'Playfair Display',serif}
@@ -958,13 +960,15 @@ const TEXT = {
   pvCodeT:   {en:"Enter your personal code", it:"Inserisci il tuo codice personale"},
   pvCodeP:   {en:"Your teacher gives you your own code. You only need to enter it once on this phone.", it:"L'insegnante ti dà un codice personale. Basta inserirlo una sola volta su questo telefono."},
   pvHw:      {en:"{n}'s homework", it:"I compiti di {n}"},
+  pvAddT:    {en:"Add another student", it:"Aggiungi un altro studente"},
+  pvAddS:    {en:"e.g. a brother or sister, with their own code", it:"es. un fratello o una sorella, con il suo codice"},
   pvOpen:    {en:"Open worksheet", it:"Apri la scheda"},
   pvMark:    {en:"Mark as done", it:"Segna come fatto"},
   pvDone:    {en:"Done", it:"Fatto"},
   pvVidSoon: {en:"Video coming soon", it:"Video in arrivo"},
   pvNone:    {en:"No homework yet. You'll get a notification when your teacher adds some.", it:"Ancora nessun compito. Riceverai una notifica quando l'insegnante ne aggiungerà."},
   pvNfS:     {en:"We'll tell you when your teacher adds new homework.", it:"Ti avvisiamo quando l'insegnante aggiunge nuovi compiti."},
-  pvLock:    {en:"Remove my page from this phone", it:"Rimuovi la mia pagina da questo telefono"},
+  pvLock:    {en:"Remove this page from this phone", it:"Rimuovi questa pagina da questo telefono"},
   pvLoading: {en:"Opening…", it:"Apertura…"},
   pvPdfErr:  {en:"The worksheet couldn't open here.", it:"Non è stato possibile aprire la scheda qui."},
   hubLibTitle:{en:"Books & films", it:"Libri e film"},
@@ -1164,12 +1168,17 @@ const PRIVATE_ON = true;
 let CODE_MODE = 'class';
 const PVK = 'ja-pv';                                    // stores "<student id>|<code hash>"
 const pvTx = x => typeof x === 'string' ? x : T(x || '');
-function pvMe(){
-  const P = window.PRIVATE; if (!P) return null;
+// A phone can hold several students (e.g. a parent with two children): PVK = "id|hash,id|hash".
+let PV_CUR = '';
+function pvAll(){
+  const P = window.PRIVATE; if (!P) return [];
   let v = ''; try { v = localStorage.getItem(PVK) || ''; } catch(e){}
-  const [id, h] = v.split('|'), st = P.students[id];
-  return st && st.codeHash === h ? Object.assign({id}, st) : null;
+  return v.split(',').filter(Boolean).map(e => { const [id, h] = e.split('|'), st = P.students[id];
+    return st && st.codeHash === h ? Object.assign({id}, st) : null; }).filter(Boolean);
 }
+function pvSave(list){ try { localStorage.setItem(PVK, list.map(s => s.id + '|' + s.codeHash).join(',')); } catch(e){} }
+function pvMe(){ const all = pvAll(); return all.find(s => s.id === PV_CUR) || all[0] || null; }
+function pvOpen(id){ PV_CUR = id; go('hwPrivate'); }
 const pvItems = id => ((window.PRIVATE||{}).items || []).filter(i => i.student === id).sort((a,b) => b.date.localeCompare(a.date));
 const pvItemKey = (id, it) => 'ja-pv-done-' + id + '-' + it.date + '-' + pvTx(it.title.en ? it.title.en : it.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40);
 const pvDone = (id, it) => { try { return localStorage.getItem(pvItemKey(id, it)) === '1'; } catch(e){ return false; } };
@@ -1177,17 +1186,17 @@ const pvSeen = id => { try { return localStorage.getItem(PVK + '-seen-' + id) ||
 function renderPvSection(){
   const el = document.getElementById('pvSection'); if (!el) return;
   if (!PRIVATE_ON || !window.PRIVATE) { el.innerHTML = ''; return; }
-  const me = pvMe();
-  let row;
-  if (me) {
+  const all = pvAll();
+  let row = all.map(me => {
     const latest = (pvItems(me.id)[0]||{}).date || '';
     const badge = latest && latest > pvSeen(me.id) ? `<span class="badge new">${esc(T(TEXT.hwNew))}</span>` : `<span class="badge">${esc(T(TEXT.hwOpen))}</span>`;
-    row = `<a class="row hwc pvrow" href="#" onclick="go('hwPrivate');return false"><div class="ic">${esc(me.first[0])}</div>
-      <div class="t"><b>${esc(T(TEXT.pvHw).replace('{n}', me.first))}</b><span>${esc(pvTx(me.course))} · ${esc(me.teacher)}</span></div>${badge}</a>`;
-  } else {
-    row = `<a class="row hwc pvrow" href="#" onclick="pvAsk();return false"><div class="ic">1:1</div>
+    return `<a class="row hwc pvrow" href="#" onclick="pvOpen('${me.id}');return false"><div class="ic">${esc(me.first[0])}</div>
+      <div class="t"><b>${esc(T(TEXT.pvHw).replace('{n}', me.first))}</b><span>${esc(pvTx(me.course))} · ${esc(me.teacher)}</span></div>${badge}</a>`; }).join('');
+  row += all.length
+    ? `<a class="row hwc pvrow pvadd" href="#" onclick="pvAsk();return false"><div class="ic">+</div>
+      <div class="t"><b>${esc(T(TEXT.pvAddT))}</b><span>${esc(T(TEXT.pvAddS))}</span></div></a>`
+    : `<a class="row hwc pvrow" href="#" onclick="pvAsk();return false"><div class="ic">1:1</div>
       <div class="t"><b>${esc(T(TEXT.pvRowT))}</b><span>${esc(T(TEXT.pvRowS))}</span></div><span class="badge lock">🔒 ${esc(T(TEXT.hwLocked))}</span></a>`;
-  }
   el.innerHTML = `<div class="pvh">${esc(T(TEXT.pvHead))}</div><div class="list">${row}</div>`;
 }
 function pvAsk(){
@@ -1204,10 +1213,10 @@ async function pvCheck(){
   const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
   const S = (window.PRIVATE||{}).students || {}, id = Object.keys(S).find(k => S[k].codeHash === hex);
   if (!id) { box.querySelector('.err').textContent = T(TEXT.hwWrong); return; }
-  try { localStorage.setItem(PVK, id + '|' + hex); } catch(e){}
-  box.classList.add('hide'); CODE_MODE = 'class'; renderPvSection(); go('hwPrivate');
+  const list = pvAll().filter(s => s.id !== id); list.push(Object.assign({id}, S[id])); pvSave(list);
+  box.classList.add('hide'); CODE_MODE = 'class'; renderPvSection(); pvOpen(id);
 }
-function pvLock(){ try { localStorage.removeItem(PVK); } catch(e){} pvNotifyOff(); renderHwList(); go('homework'); }
+function pvLock(){ const me = pvMe(); if (!me) return; pvNotifyOff(me.id); pvSave(pvAll().filter(s => s.id !== me.id)); PV_CUR = ''; renderHwList(); go('homework'); }
 function pvTick(i){
   const me = pvMe(); if (!me) return; const it = pvItems(me.id)[i], k = pvItemKey(me.id, it);
   try { pvDone(me.id, it) ? localStorage.removeItem(k) : localStorage.setItem(k, '1'); } catch(e){}
@@ -1236,25 +1245,25 @@ function renderPv(){
   items.forEach(it => { if (it.file && navigator.onLine && window.caches) caches.match(it.file).then(h => { if (!h) fetch(it.file).catch(() => {}); }); });
 }
 // Notifications for one private student: tag "pv" = student id (the push is sent only to that tag).
-const pvNfGet = () => { try { return localStorage.getItem(PVK + '-nf') === '1'; } catch(e){ return false; } };
+const pvNfGet = id => { try { return localStorage.getItem(PVK + '-nf-' + id) === '1'; } catch(e){ return false; } };
 function pvRenderNotify(){
   const box = document.getElementById('pvNotify'); if (!box) return;
-  const on = pvNfGet(), blocked = ('Notification' in window) && Notification.permission === 'denied';
+  const me = pvMe(), on = me && pvNfGet(me.id), blocked = ('Notification' in window) && Notification.permission === 'denied';
   box.classList.toggle('on', on);
   box.innerHTML = `<div class="bell">🔔</div><div class="t"><b>${esc(T(on ? TEXT.nfDone : TEXT.nfT))}</b>${esc(T(blocked && !on ? TEXT.nfBlocked : TEXT.pvNfS))}</div>
     <button onclick="pvNotify()">${esc(T(on ? TEXT.nfOff : TEXT.nfOn))}</button>`;
 }
-async function pvNotifyOff(){ const OS = window.OS_READY; try { if (OS) await OS.User.removeTag('pv'); } catch(e){} try { localStorage.removeItem(PVK + '-nf'); } catch(e){} }
+async function pvNotifyOff(id){ const OS = window.OS_READY; try { if (OS) { await OS.User.removeTag('pv_' + id); await OS.User.removeTag('pv'); } } catch(e){} try { localStorage.removeItem(PVK + '-nf-' + id); } catch(e){} }
 async function pvNotify(){
   const OS = window.OS_READY, me = pvMe(); if (!me) return;
   if (!OS) { const b = document.querySelector('#pvNotify .t'); if (b) b.lastChild.textContent = LANG === 'it' ? 'Un momento, riprova tra qualche secondo.' : 'One moment, please try again in a few seconds.'; return; }
-  if (pvNfGet()) { await pvNotifyOff(); }
+  if (pvNfGet(me.id)) { await pvNotifyOff(me.id); }
   else {
     try { await OS.Notifications.requestPermission(); } catch(e){}
     if (OS.Notifications.permission) {
       try { await OS.User.PushSubscription.optIn(); } catch(e){}
-      try { await OS.User.addTags({ pv: me.id, lang: LANG }); } catch(e){}
-      try { localStorage.setItem(PVK + '-nf', '1'); } catch(e){}
+      try { await OS.User.addTags({ ['pv_' + me.id]: '1', lang: LANG }); } catch(e){}
+      try { localStorage.setItem(PVK + '-nf-' + me.id, '1'); } catch(e){}
     }
   }
   pvRenderNotify();
@@ -1639,7 +1648,7 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
     setTimeout(() => { if (window.rsvpOpen) rsvpOpen(ri); }, 300); }
   // Private homework link (used by the notification): app.jamesalbert.it/?pv opens the student's own page.
   if (new URLSearchParams(location.search).has('pv')) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
-    setTimeout(() => { if (pvMe()) go('hwPrivate'); else { renderHwList(); go('homework'); pvAsk(); } }, 300); }
+    setTimeout(() => { const a = pvAll(); if (a.length === 1) pvOpen(a[0].id); else { renderHwList(); go('homework'); if (!a.length) pvAsk(); } }, 300); }
   // Registration link for parents: app.jamesalbert.it/?register opens the registration form.
   if (new URLSearchParams(location.search).has('register')) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
     setTimeout(() => go('register'), 300); }
