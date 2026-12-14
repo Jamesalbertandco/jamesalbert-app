@@ -1,0 +1,23 @@
+# When a new line is added to private.js, send a push notification to that private student only.
+# Needs the repository secret ONESIGNAL_REST_API_KEY (OneSignal › Settings › Keys & IDs).
+name: Private homework notification
+on:
+  push:
+    branches: [main]
+    paths: ['private.js']
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Wait for the app to publish the new homework
+        run: sleep 90
+      - name: Notify the student
+        env:
+          ONESIGNAL_REST_API_KEY: ${{ secrets.ONESIGNAL_REST_API_KEY }}
+        run: |
+          git show HEAD~1:private.js > /tmp/before.js 2>/dev/null || echo "" > /tmp/before.js
+          node tools/notify-private.js /tmp/before.js private.js

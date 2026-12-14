@@ -134,6 +134,36 @@
   .hwa .tip{font:400 12.5px Poppins,sans-serif !important;color:#666 !important;margin:9px 0 0 !important}
   .hwk .empty{background:#f5f6f8;border-radius:16px;padding:22px;text-align:center;color:#555;font-size:14px;margin-bottom:22px}
   .hwk .back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--navy);font:600 13px Poppins,sans-serif;padding:0 0 8px;cursor:pointer}
+  .pvh{font:600 11px Poppins,sans-serif;letter-spacing:2px;text-transform:uppercase;color:var(--muted,#777);margin:26px 2px 10px}
+  .pvrow .ic{background:var(--navy);color:#fff}
+  .pvk .who{display:flex;align-items:center;gap:12px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 18px;margin:4px 0 16px}
+  .pvk .who .av{flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:flex;align-items:center;justify-content:center;font:600 20px 'Playfair Display',serif}
+  .pvk .who b{display:block;font:600 19px 'Playfair Display',serif}
+  .pvk .who span{font:400 12.5px Poppins,sans-serif;opacity:.85}
+  .pvi{display:flex;background:#fff;border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+  .pvi .dt{flex:none;width:62px;background:#eef1f6;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 4px;text-align:center}
+  .pvi .dt b{font:600 24px 'Playfair Display',serif;line-height:1}
+  .pvi .dt small{font:600 10.5px Poppins,sans-serif;letter-spacing:1px;text-transform:uppercase;margin-top:3px}
+  .pvi.done .dt{background:#e7f4ec;color:#1d6b3f}
+  .pvi .bd{flex:1;min-width:0;padding:13px 15px 14px}
+  .pvi .lb{font:600 11px Poppins,sans-serif;color:#777;letter-spacing:.3px}
+  .pvi h3{font-family:'Playfair Display',serif;font-size:19px;line-height:1.2;color:#111;margin:3px 0 6px}
+  .pvi p{font-family:'Source Serif 4',Georgia,serif;font-size:14.5px;line-height:1.5;color:#444;margin:0 0 10px}
+  .pvi .new{display:inline-block;background:#a3121f;color:#fff;font:600 10px Poppins,sans-serif;border-radius:20px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+  .pvi .acts{display:flex;flex-wrap:wrap;gap:8px}
+  .pvi .acts button,.pvi .acts a{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:22px;padding:8px 13px;font:600 12.5px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+  .pvi .acts .p{background:var(--navy);color:#fff}
+  .pvi .acts .tick.on{background:#1d6b3f;border-color:#1d6b3f;color:#fff}
+  .pvi .soonv{font:500 12.5px Poppins,sans-serif;color:#888;margin:0 0 10px}
+  .pvi video{display:block;width:100%;border-radius:12px;background:#000;aspect-ratio:16/9;margin:0 0 10px}
+  .pdfv{position:fixed;inset:0;z-index:10001;background:#525659;display:none;flex-direction:column}
+  .pdfv.on{display:flex}
+  .pdfv header{flex:none;display:flex;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
+  .pdfv header b{flex:1;min-width:0;font:600 15px 'Playfair Display',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pdfv header button,.pdfv header a{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+  .pdfv .pg{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 calc(env(safe-area-inset-bottom) + 20px)}
+  .pdfv canvas{display:block;margin:0 auto 12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .pdfv .msg{color:#fff;text-align:center;font:500 14px Poppins,sans-serif;padding:40px 20px}
   .hwk .lockit{display:block;margin:22px auto 6px;border:0;background:none;color:#888;font:500 12.5px Poppins,sans-serif;text-decoration:underline;cursor:pointer}
   .teamg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .tcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:flex;flex-direction:column}
@@ -416,6 +446,9 @@
     <p class="wnote" data-t="wNote"></p>
   </div>
 
+  <div class="pdfv" id="pdfv"><header><button onclick="pdfClose()" aria-label="Close">✕</button><b id="pdfvT"></b>
+    <button onclick="pdfZoom(-1)" aria-label="Zoom out">−</button><button onclick="pdfZoom(1)" aria-label="Zoom in">+</button>
+    <a id="pdfvDl" href="#" download aria-label="Download">⬇</a></header><div class="pg" id="pdfvPg"></div></div>
   <div class="codebox hide" id="codeBox" onclick="if(event.target===this)this.classList.add('hide')">
     <div class="sh">
       <h3></h3>
@@ -584,10 +617,14 @@
       <h1 data-t="hwTitle"></h1>
       <p class="sub" data-t="hwSub"></p>
       <div class="list" id="hwList"></div>
+      <div id="pvSection"></div>
     </section>
 
     <!-- HUB: one class -->
     <section class="screen hwk hubc" id="hubClass"><div id="hubBody"></div></section>
+
+    <!-- HOMEWORK: one private student -->
+    <section class="screen hwk pvk" id="hwPrivate"><div id="pvBody"></div></section>
 
     <!-- HOMEWORK: one class -->
     <section class="screen hwk" id="hwClass">
@@ -653,6 +690,7 @@
 <script src="articles.js"></script>
 <script src="dispatch.js"></script>
 <script src="homework.js"></script>
+<script src="private.js"></script>
 <script src="team.js"></script>
 <script src="hub.js"></script>
 <script src="library.js"></script>
@@ -914,6 +952,21 @@ const TEXT = {
   nfOff:     {en:"Turn off", it:"Disattiva"},
   nfBlocked: {en:"Notifications are blocked in your phone settings.", it:"Le notifiche sono bloccate nelle impostazioni del telefono."},
   hwLock:    {en:"Lock this class on this phone", it:"Blocca questa classe su questo telefono"},
+  pvHead:    {en:"Private Students", it:"Studenti privati"},
+  pvRowT:    {en:"Private student? Open your page", it:"Studente privato? Apri la tua pagina"},
+  pvRowS:    {en:"Enter the personal code from your teacher", it:"Inserisci il codice personale ricevuto dall'insegnante"},
+  pvCodeT:   {en:"Enter your personal code", it:"Inserisci il tuo codice personale"},
+  pvCodeP:   {en:"Your teacher gives you your own code. You only need to enter it once on this phone.", it:"L'insegnante ti dà un codice personale. Basta inserirlo una sola volta su questo telefono."},
+  pvHw:      {en:"{n}'s homework", it:"I compiti di {n}"},
+  pvOpen:    {en:"Open worksheet", it:"Apri la scheda"},
+  pvMark:    {en:"Mark as done", it:"Segna come fatto"},
+  pvDone:    {en:"Done", it:"Fatto"},
+  pvVidSoon: {en:"Video coming soon", it:"Video in arrivo"},
+  pvNone:    {en:"No homework yet. You'll get a notification when your teacher adds some.", it:"Ancora nessun compito. Riceverai una notifica quando l'insegnante ne aggiungerà."},
+  pvNfS:     {en:"We'll tell you when your teacher adds new homework.", it:"Ti avvisiamo quando l'insegnante aggiunge nuovi compiti."},
+  pvLock:    {en:"Remove my page from this phone", it:"Rimuovi la mia pagina da questo telefono"},
+  pvLoading: {en:"Opening…", it:"Apertura…"},
+  pvPdfErr:  {en:"The worksheet couldn't open here.", it:"Non è stato possibile aprire la scheda qui."},
   hubLibTitle:{en:"Books & films", it:"Libri e film"},
   kidsBooksS:{en:"Picture books and stories", it:"Libri illustrati e storie"},
   adultBooksS:{en:"Readers, films and documentaries", it:"Letture, film e documentari"},
@@ -1071,6 +1124,7 @@ const hwOpenFor = c => { try { return localStorage.getItem(hwKey(c)) === ((windo
 const hwSeen = c => { try { return localStorage.getItem(hwKey(c) + '-seen') || ''; } catch(e){ return ''; } };
 const fmtDate = d => new Date(d + 'T12:00:00').toLocaleDateString(LANG === 'it' ? 'it-IT' : 'en-GB', {weekday:'long', day:'numeric', month:'long'});
 function renderHwList(){
+  renderPvSection();
   const H = window.HOMEWORK || {};
   document.getElementById('hwList').innerHTML = CONFIG.hubs.map(h => {
     const d = H[h.code] || {items:[]}, open = hwOpenFor(h.code), latest = (d.items[0]||{}).date || '';
@@ -1084,12 +1138,17 @@ function renderHwList(){
 let HW_TARGET = 'hwClass';
 function hwTap(c, target){ HWC = c; HW_TARGET = target || 'hwClass'; if (hwOpenFor(c)) { go(HW_TARGET); } else { hwAsk(); } }
 function hwAsk(){
+  CODE_MODE = 'class'; document.querySelector('#codeBox p').textContent = T(TEXT.hwCodeP);
   const box = document.getElementById('codeBox'), h = CONFIG.hubs.find(x => x.code === HWC);
   box.querySelector('h3').textContent = T(TEXT.hwCodeT) + ' · ' + T(h.name).replace(/ Hub$/,'').replace(/^Area /,'');
   box.querySelector('.err').textContent = ''; const i = box.querySelector('input'); i.value = '';
   box.classList.remove('hide'); setTimeout(() => i.focus(), 50);
 }
-async function hwCheck(){
+function hwCheck(){
+  if (CODE_MODE === 'pv') return pvCheck();
+  return hwCheckClass();
+}
+async function hwCheckClass(){
   const box = document.getElementById('codeBox'), v = box.querySelector('input').value.trim().toLowerCase();
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(HWC + ':' + v));
   const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
@@ -1098,6 +1157,134 @@ async function hwCheck(){
     box.classList.add('hide'); renderHwList(); renderAll(); go(HW_TARGET);
   } else { box.querySelector('.err').textContent = T(TEXT.hwWrong); }
 }
+// ---------- Private Students (one-on-one homework, private.js) ----------
+// Each private student has a personal code; the app remembers it on this phone and shows only their page.
+// To switch the whole section off, set PRIVATE_ON = false.
+const PRIVATE_ON = true;
+let CODE_MODE = 'class';
+const PVK = 'ja-pv';                                    // stores "<student id>|<code hash>"
+const pvTx = x => typeof x === 'string' ? x : T(x || '');
+function pvMe(){
+  const P = window.PRIVATE; if (!P) return null;
+  let v = ''; try { v = localStorage.getItem(PVK) || ''; } catch(e){}
+  const [id, h] = v.split('|'), st = P.students[id];
+  return st && st.codeHash === h ? Object.assign({id}, st) : null;
+}
+const pvItems = id => ((window.PRIVATE||{}).items || []).filter(i => i.student === id).sort((a,b) => b.date.localeCompare(a.date));
+const pvItemKey = (id, it) => 'ja-pv-done-' + id + '-' + it.date + '-' + pvTx(it.title.en ? it.title.en : it.title).toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40);
+const pvDone = (id, it) => { try { return localStorage.getItem(pvItemKey(id, it)) === '1'; } catch(e){ return false; } };
+const pvSeen = id => { try { return localStorage.getItem(PVK + '-seen-' + id) || ''; } catch(e){ return ''; } };
+function renderPvSection(){
+  const el = document.getElementById('pvSection'); if (!el) return;
+  if (!PRIVATE_ON || !window.PRIVATE) { el.innerHTML = ''; return; }
+  const me = pvMe();
+  let row;
+  if (me) {
+    const latest = (pvItems(me.id)[0]||{}).date || '';
+    const badge = latest && latest > pvSeen(me.id) ? `<span class="badge new">${esc(T(TEXT.hwNew))}</span>` : `<span class="badge">${esc(T(TEXT.hwOpen))}</span>`;
+    row = `<a class="row hwc pvrow" href="#" onclick="go('hwPrivate');return false"><div class="ic">${esc(me.first[0])}</div>
+      <div class="t"><b>${esc(T(TEXT.pvHw).replace('{n}', me.first))}</b><span>${esc(pvTx(me.course))} · ${esc(me.teacher)}</span></div>${badge}</a>`;
+  } else {
+    row = `<a class="row hwc pvrow" href="#" onclick="pvAsk();return false"><div class="ic">1:1</div>
+      <div class="t"><b>${esc(T(TEXT.pvRowT))}</b><span>${esc(T(TEXT.pvRowS))}</span></div><span class="badge lock">🔒 ${esc(T(TEXT.hwLocked))}</span></a>`;
+  }
+  el.innerHTML = `<div class="pvh">${esc(T(TEXT.pvHead))}</div><div class="list">${row}</div>`;
+}
+function pvAsk(){
+  CODE_MODE = 'pv';
+  const box = document.getElementById('codeBox');
+  box.querySelector('h3').textContent = T(TEXT.pvCodeT);
+  box.querySelector('p').textContent = T(TEXT.pvCodeP);
+  box.querySelector('.err').textContent = ''; const i = box.querySelector('input'); i.value = '';
+  box.classList.remove('hide'); setTimeout(() => i.focus(), 50);
+}
+async function pvCheck(){
+  const box = document.getElementById('codeBox'), v = box.querySelector('input').value.toLowerCase().replace(/[^a-z0-9]/g,'');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('PV:' + v));
+  const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+  const S = (window.PRIVATE||{}).students || {}, id = Object.keys(S).find(k => S[k].codeHash === hex);
+  if (!id) { box.querySelector('.err').textContent = T(TEXT.hwWrong); return; }
+  try { localStorage.setItem(PVK, id + '|' + hex); } catch(e){}
+  box.classList.add('hide'); CODE_MODE = 'class'; renderPvSection(); go('hwPrivate');
+}
+function pvLock(){ try { localStorage.removeItem(PVK); } catch(e){} pvNotifyOff(); renderHwList(); go('homework'); }
+function pvTick(i){
+  const me = pvMe(); if (!me) return; const it = pvItems(me.id)[i], k = pvItemKey(me.id, it);
+  try { pvDone(me.id, it) ? localStorage.removeItem(k) : localStorage.setItem(k, '1'); } catch(e){}
+  renderPv();
+}
+function renderPv(){
+  const me = pvMe(); if (!me) { go('homework'); return; }
+  const items = pvItems(me.id), seen = pvSeen(me.id), loc = LANG === 'it' ? 'it-IT' : 'en-GB';
+  if (items[0]) { try { localStorage.setItem(PVK + '-seen-' + me.id, items[0].date); } catch(e){} }
+  setTimeout(pvRenderNotify, 0);
+  document.getElementById('pvBody').innerHTML = `
+    <button class="back" onclick="renderHwList();go('homework')">‹ ${esc(T(TEXT.artBack))}</button>
+    <div class="who"><div class="av">${esc(me.first[0])}</div><div><b>${esc(T(TEXT.pvHw).replace('{n}', me.first))}</b><span>${esc(pvTx(me.course))} · ${esc(me.teacher)}</span></div></div>
+    <div class="notify" id="pvNotify"></div>
+    ${items.length ? items.map((it, i) => { const d = new Date(it.date + 'T12:00:00'), done = pvDone(me.id, it);
+      const short = d.toLocaleDateString(loc, {day:'numeric', month:'short'});
+      return `<div class="pvi${done ? ' done' : ''}"><div class="dt"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString(loc, {month:'short'}).replace('.',''))}</small></div>
+      <div class="bd"><div class="lb">${esc(it.teacher || me.teacher)} · ${esc(short)}${it.date > seen && !done ? `<span class="new">${esc(T(TEXT.hwNew))}</span>` : ''}</div>
+        <h3>${esc(pvTx(it.title))}</h3>${it.note ? `<p>${esc(pvTx(it.note))}</p>` : ''}${it.due ? `<p><b>📅 ${esc(pvTx(it.due))}</b></p>` : ''}
+        ${it.video ? `<video src="${esc(it.video)}" controls playsinline preload="metadata"></video>` : it.videoSoon ? `<p class="soonv">🎬 ${esc(T(TEXT.pvVidSoon))}</p>` : ''}
+        ${it.audio ? `<audio src="${esc(it.audio)}" controls preload="none" style="width:100%;margin-bottom:10px"></audio>` : ''}
+        <div class="acts">${it.file ? `<button class="p" onclick="pdfOpen(${JSON.stringify(it.file).replace(/"/g,'&quot;')}, ${JSON.stringify(pvTx(it.title)).replace(/"/g,'&quot;')})">📄 ${esc(T(TEXT.pvOpen))}</button>` : ''}
+          <button class="tick${done ? ' on' : ''}" onclick="pvTick(${i})">${done ? '✓ ' + esc(T(TEXT.pvDone)) : esc(T(TEXT.pvMark))}</button></div>
+      </div></div>`; }).join('') : `<div class="empty">${esc(T(TEXT.pvNone))}</div>`}
+    <button class="lockit" onclick="pvLock()">${esc(T(TEXT.pvLock))}</button>`;
+  items.forEach(it => { if (it.file && navigator.onLine && window.caches) caches.match(it.file).then(h => { if (!h) fetch(it.file).catch(() => {}); }); });
+}
+// Notifications for one private student: tag "pv" = student id (the push is sent only to that tag).
+const pvNfGet = () => { try { return localStorage.getItem(PVK + '-nf') === '1'; } catch(e){ return false; } };
+function pvRenderNotify(){
+  const box = document.getElementById('pvNotify'); if (!box) return;
+  const on = pvNfGet(), blocked = ('Notification' in window) && Notification.permission === 'denied';
+  box.classList.toggle('on', on);
+  box.innerHTML = `<div class="bell">🔔</div><div class="t"><b>${esc(T(on ? TEXT.nfDone : TEXT.nfT))}</b>${esc(T(blocked && !on ? TEXT.nfBlocked : TEXT.pvNfS))}</div>
+    <button onclick="pvNotify()">${esc(T(on ? TEXT.nfOff : TEXT.nfOn))}</button>`;
+}
+async function pvNotifyOff(){ const OS = window.OS_READY; try { if (OS) await OS.User.removeTag('pv'); } catch(e){} try { localStorage.removeItem(PVK + '-nf'); } catch(e){} }
+async function pvNotify(){
+  const OS = window.OS_READY, me = pvMe(); if (!me) return;
+  if (!OS) { const b = document.querySelector('#pvNotify .t'); if (b) b.lastChild.textContent = LANG === 'it' ? 'Un momento, riprova tra qualche secondo.' : 'One moment, please try again in a few seconds.'; return; }
+  if (pvNfGet()) { await pvNotifyOff(); }
+  else {
+    try { await OS.Notifications.requestPermission(); } catch(e){}
+    if (OS.Notifications.permission) {
+      try { await OS.User.PushSubscription.optIn(); } catch(e){}
+      try { await OS.User.addTags({ pv: me.id, lang: LANG }); } catch(e){}
+      try { localStorage.setItem(PVK + '-nf', '1'); } catch(e){}
+    }
+  }
+  pvRenderNotify();
+}
+// In-app PDF viewer (pdf.js): sharp pages, zoom, download. Works the same on iPhone and Android.
+let PDFJS = null, PDF_DOC = null, PDF_Z = 1;
+async function pdfOpen(url, title){
+  const v = document.getElementById('pdfv'), pg = document.getElementById('pdfvPg');
+  document.getElementById('pdfvT').textContent = title || '';
+  const dl = document.getElementById('pdfvDl'); dl.href = url; dl.setAttribute('download', (title || 'homework').replace(/[^\w\- ]+/g,'') + '.pdf');
+  pg.innerHTML = `<div class="msg">${esc(T(TEXT.pvLoading))}</div>`; v.classList.add('on'); PDF_Z = 1;
+  try {
+    if (!PDFJS) { PDFJS = await import('/lib/pdfjs/pdf.min.mjs'); PDFJS.GlobalWorkerOptions.workerSrc = '/lib/pdfjs/pdf.worker.min.mjs'; }
+    PDF_DOC = await PDFJS.getDocument(url).promise;
+    await pdfDraw();
+  } catch(e) { pg.innerHTML = `<div class="msg">${esc(T(TEXT.pvPdfErr))}<br><br><a style="color:#fff" href="${esc(url)}" target="_blank" rel="noopener">${esc(T(TEXT.hwDl))}</a></div>`; }
+}
+async function pdfDraw(){
+  const pg = document.getElementById('pdfvPg'), w = Math.min(pg.clientWidth - 16, 900) * PDF_Z, dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const frag = document.createDocumentFragment();
+  for (let n = 1; n <= PDF_DOC.numPages; n++) {
+    const p = await PDF_DOC.getPage(n), v1 = p.getViewport({scale: 1}), sc = w / v1.width, vp = p.getViewport({scale: sc * dpr});
+    const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; c.style.width = (vp.width / dpr) + 'px'; c.style.height = (vp.height / dpr) + 'px';
+    await p.render({canvasContext: c.getContext('2d'), viewport: vp}).promise; frag.appendChild(c);
+  }
+  pg.innerHTML = ''; pg.appendChild(frag);
+}
+function pdfZoom(d){ if (!PDF_DOC) return; PDF_Z = Math.max(1, Math.min(3, PDF_Z + d * 0.5)); pdfDraw(); }
+function pdfClose(){ document.getElementById('pdfv').classList.remove('on'); document.getElementById('pdfvPg').innerHTML = ''; if (PDF_DOC) { PDF_DOC.destroy(); PDF_DOC = null; } }
+
 // ---------- Notifications ----------
 const nfKey = c => 'ja-nf-' + c;
 const nfGet = c => { try { return localStorage.getItem(nfKey(c)) === '1'; } catch(e){ return false; } };
@@ -1370,6 +1557,7 @@ function go(id, f){
   if (id === 'library') { filter = f || 'All'; renderLib(); }
   if (id === 'article') { ART = f || ART; renderArticle(); }
   if (id === 'hwClass') renderHwClass();
+  if (id === 'hwPrivate') renderPv();
   if (id === 'hubClass') { HUBTAB = HUBTAB || 'week'; renderHub(); }
   if (id === 'team') renderTeam();
   if (id === 'levelTest') renderLevelTest();
@@ -1379,7 +1567,7 @@ function go(id, f){
   if (id === 'teacher') { TID = f || TID; renderTeacher(); }
   document.querySelector('.phone').classList.toggle('on-home', id === 'home');
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  const tab = {library:'hubs', contact:'more', article:'home', dispatch:'more', hwClass:'homework', team:'home', teacher:'home', levelTest:'home', practice:'home', club:'home', register:'home', hubClass:'hubs'}[id] || id;
+  const tab = {library:'hubs', contact:'more', article:'home', dispatch:'more', hwClass:'homework', hwPrivate:'homework', team:'home', teacher:'home', levelTest:'home', practice:'home', club:'home', register:'home', hubClass:'hubs'}[id] || id;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.go === tab));
   document.getElementById('main').scrollTop = 0;
 }
@@ -1401,7 +1589,8 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.data
   try { seen = localStorage.getItem('ja-welcomed') === '1'; } catch(e){}
   if (new URLSearchParams(location.search).has('welcome')) seen = false;
   if (new URLSearchParams(location.search).has('rsvp')) seen = true;   // RSVP links (QR codes) go straight to the form
-  if (new URLSearchParams(location.search).has('register')) seen = true;   // registration links go straight to the form
+  if (new URLSearchParams(location.search).has('register')) seen = true;
+  if (new URLSearchParams(location.search).has('pv')) seen = true;   // registration links go straight to the form
   const done = () => { w.classList.add('hide'); try { localStorage.setItem('ja-welcomed','1'); } catch(e){} };
   document.getElementById('wMember').addEventListener('click', done);
   document.getElementById('wExplore').onclick = done;
@@ -1448,6 +1637,9 @@ document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang
   const ri = rq ? (CONFIG.events || []).findIndex(e => e.id === rq) : -1;
   if (ri >= 0) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
     setTimeout(() => { if (window.rsvpOpen) rsvpOpen(ri); }, 300); }
+  // Private homework link (used by the notification): app.jamesalbert.it/?pv opens the student's own page.
+  if (new URLSearchParams(location.search).has('pv')) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
+    setTimeout(() => { if (pvMe()) go('hwPrivate'); else { renderHwList(); go('homework'); pvAsk(); } }, 300); }
   // Registration link for parents: app.jamesalbert.it/?register opens the registration form.
   if (new URLSearchParams(location.search).has('register')) { f.classList.add('hide'); history.pushState({jaFoyer:1}, ''); away = true;
     setTimeout(() => go('register'), 300); }
