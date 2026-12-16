@@ -24,6 +24,12 @@ window.PRIVATE = {
       course: { en: "B2 First Preparation", it: "Preparazione B2 First" },
       teacher: "Teacher James",
       codeHash: "811b5c95bfb250319a0786b3452da6532eb72f29d9e778cec42574f07d40e68a"
+    },
+    alide: {
+      first: "Alide",
+      course: { en: "Online One-on-One", it: "Lezioni individuali online" },
+      teacher: "Teacher James",
+      codeHash: "2db7c2274b2dc4609246788f3b191d5423527ddfa9abf5828f7ffd5c984504e2"
     }
   },
 
