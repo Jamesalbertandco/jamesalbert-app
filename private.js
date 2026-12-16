@@ -104,8 +104,8 @@ window.PRIVATE = {
       title: { en: "Fashion and Clothing – Vocabulary Flashcards", it: "Moda e abbigliamento – Flashcard di vocabolario" },
       note:  { en: "Practise the 12 flashcards: look at each garment, say its name out loud, then listen and check. Then open the worksheet and write the name of each garment below its picture.",
                it: "Esercitati con le 12 flashcard: guarda ogni capo, di' il nome ad alta voce, poi ascolta e controlla. Poi apri la scheda e scrivi il nome di ogni capo sotto l'immagine." },
-      due:   { en: "Due: Friday 25 December", it: "Da consegnare: venerdì 25 dicembre" },
-      image: "/homework/private/28ac44c7/2026-12-16-fashion-cover.jpg",
+      due:   { en: "Due: Saturday 19 December", it: "Da consegnare: sabato 19 dicembre" },
+      image: "/homework/private/28ac44c7/2026-12-16-fashion-cover-v2.jpg",
       deck: "fashion",
       file: "/homework/private/28ac44c7/2026-12-16-fashion-and-clothing.pdf" },
 
