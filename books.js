@@ -182,5 +182,13 @@ window.READER_BOOKS = {
   "w": 1467,
   "h": 2200,
   "v": 3
+ },
+ "inglese-per-tutti-1": {
+  "title": "Inglese per Tutti 1",
+  "sub": "Practice Book · A2–B1",
+  "pages": 72,
+  "w": 1839,
+  "h": 2600,
+  "v": 1
  }
 };

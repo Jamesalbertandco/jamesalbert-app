@@ -1,5 +1,6 @@
 // jamesalbert® Library — own editions of public-domain stories and our own books.
 window.LIBRARY = [
+{"classes": ["AD"], "title": "Inglese per Tutti 1 – Practice Book", "meta": "jamesalbert® coursebook · A2–B1 · James Maposa", "desc": {"en": "Our own practice book for adults: articles, plurals, to be, to have, can, must, the present and past tenses, with everyday dialogues and revision tests.", "it": "Il nostro practice book per adulti: articoli, plurali, to be, to have, can, must, presente e passato, con dialoghi quotidiani e test di ripasso."}, "focus": "Grammar · Vocabulary · Practice", "image": "images/books/inglese-per-tutti-1.jpg", "flip": "inglese-per-tutti-1"},
  {
   "id": "peter-rabbit",
   "title": "The Tale of Peter Rabbit",
