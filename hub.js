@@ -1294,3 +1294,161 @@ window.HUB.AD.decks = Object.assign(window.HUB.AD.decks || {}, { kitchen: [
 ] });
 (function(){ const m = window.HUB.AD.material, i = m.findIndex(x => x.title === 'Food Flashcards');
   if (!m.some(x => x.deck === 'kitchen')) m.splice(i + 1, 0, {"title": "Kitchen Flashcards", "type": "flash", "deck": "kitchen", "meta": "Vocabulary · In the Kitchen", "desc": {"it": "38 carte in quattro gruppi — elettrodomestici, posate, stoviglie e bicchieri. Guarda l’immagine, ascolta la parola e ripetila ad alta voce: sentirai anche “a” e “an” davanti a ogni parola.", "en": "38 cards in four groups — kitchen equipment, cutlery, crockery and glassware. Look at the picture, listen to the word and say it out loud: you’ll also hear “a” or “an” before each word."}, "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/030d8d49-69e6-4469-9a5b-23f0d19e709f/Kitchen+Vocabulary+Flashcards.png?format=750w"}); })();
+
+
+// ---- Adult hub: Around the City, At the Bank, At the Airport flashcards (12 cards each), after Kitchen Flashcards ----
+// Audio: add "a": "audio/<deck>/<deck>-<word>.mp3" to each card when the ElevenLabs recordings are in.
+window.HUB.AD.decks = Object.assign(window.HUB.AD.decks || {}, {
+ city: [
+  {
+   "w": "Traffic lights",
+   "i": "images/city/city-traffic-lights.jpg"
+  },
+  {
+   "w": "Zebra crossing",
+   "i": "images/city/city-zebra-crossing.jpg"
+  },
+  {
+   "w": "Bus stop",
+   "i": "images/city/city-bus-stop.jpg"
+  },
+  {
+   "w": "Bus",
+   "i": "images/city/city-bus.jpg"
+  },
+  {
+   "w": "Bicycle",
+   "i": "images/city/city-bicycle.jpg"
+  },
+  {
+   "w": "Car",
+   "i": "images/city/city-car.jpg"
+  },
+  {
+   "w": "Bench",
+   "i": "images/city/city-bench.jpg"
+  },
+  {
+   "w": "Tree",
+   "i": "images/city/city-tree.jpg"
+  },
+  {
+   "w": "Litter bin",
+   "i": "images/city/city-litter-bin.jpg"
+  },
+  {
+   "w": "Postbox",
+   "i": "images/city/city-postbox.jpg"
+  },
+  {
+   "w": "Street lamp",
+   "i": "images/city/city-street-lamp.jpg"
+  },
+  {
+   "w": "Fountain",
+   "i": "images/city/city-fountain.jpg"
+  }
+ ],
+ bank: [
+  {
+   "w": "ATM",
+   "i": "images/bank/bank-atm.jpg"
+  },
+  {
+   "w": "Bank card",
+   "i": "images/bank/bank-bank-card.jpg"
+  },
+  {
+   "w": "Banknotes",
+   "i": "images/bank/bank-banknotes.jpg"
+  },
+  {
+   "w": "Laptop",
+   "i": "images/bank/bank-laptop.jpg"
+  },
+  {
+   "w": "Printer",
+   "i": "images/bank/bank-printer.jpg"
+  },
+  {
+   "w": "Desk phone",
+   "i": "images/bank/bank-desk-phone.jpg"
+  },
+  {
+   "w": "Calculator",
+   "i": "images/bank/bank-calculator.jpg"
+  },
+  {
+   "w": "Rubber stamp",
+   "i": "images/bank/bank-rubber-stamp.jpg"
+  },
+  {
+   "w": "Stapler",
+   "i": "images/bank/bank-stapler.jpg"
+  },
+  {
+   "w": "Safe",
+   "i": "images/bank/bank-safe.jpg"
+  },
+  {
+   "w": "Banknote counter",
+   "i": "images/bank/bank-banknote-counter.jpg"
+  },
+  {
+   "w": "Card terminal",
+   "i": "images/bank/bank-card-terminal.jpg"
+  }
+ ],
+ airport: [
+  {
+   "w": "Passport",
+   "i": "images/airport/airport-passport.jpg"
+  },
+  {
+   "w": "Boarding pass",
+   "i": "images/airport/airport-boarding-pass.jpg"
+  },
+  {
+   "w": "Suitcase",
+   "i": "images/airport/airport-suitcase.jpg"
+  },
+  {
+   "w": "Luggage trolley",
+   "i": "images/airport/airport-luggage-trolley.jpg"
+  },
+  {
+   "w": "Check-in desk",
+   "i": "images/airport/airport-check-in-desk.jpg"
+  },
+  {
+   "w": "Departures board",
+   "i": "images/airport/airport-departures-board.jpg"
+  },
+  {
+   "w": "Metal detector",
+   "i": "images/airport/airport-metal-detector.jpg"
+  },
+  {
+   "w": "Baggage scanner",
+   "i": "images/airport/airport-baggage-scanner.jpg"
+  },
+  {
+   "w": "Seats",
+   "i": "images/airport/airport-seats.jpg"
+  },
+  {
+   "w": "Aeroplane",
+   "i": "images/airport/airport-aeroplane.jpg"
+  },
+  {
+   "w": "Control tower",
+   "i": "images/airport/airport-control-tower.jpg"
+  },
+  {
+   "w": "Baggage carousel",
+   "i": "images/airport/airport-baggage-carousel.jpg"
+  }
+ ]
+});
+(function(){ const m = window.HUB.AD.material; let i = m.findIndex(x => x.deck === 'kitchen'); if (i < 0) i = m.findIndex(x => x.title === 'Food Flashcards');
+  [{"title": "Around the City Flashcards", "type": "flash", "deck": "city", "meta": "Vocabulary · Around the City", "desc": {"en": "12 cards: traffic lights, zebra crossing, bus stop and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: semaforo, strisce pedonali, fermata dell’autobus e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/city/city-cover.jpg"}, {"title": "At the Bank Flashcards", "type": "flash", "deck": "bank", "meta": "Vocabulary · At the Bank", "desc": {"en": "12 cards: ATM, bank card, banknotes and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: bancomat, carta bancaria, banconote e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/bank/bank-cover.jpg"}, {"title": "At the Airport Flashcards", "type": "flash", "deck": "airport", "meta": "Vocabulary · At the Airport", "desc": {"en": "12 cards: passport, boarding pass, suitcase and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: passaporto, carta d’imbarco, valigia e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/airport/airport-cover.jpg"}].forEach(x => { if (!m.some(y => y.deck === x.deck)) m.splice(++i, 0, x); }); })();

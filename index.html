@@ -1456,9 +1456,9 @@ function vidClose(){ document.getElementById('vidFrame').src = 'about:blank'; do
 let FCI = 0; const FCA = new Audio();
 let FCD = null; // which deck is open: null = the hub's main deck (flash), or a named deck from hub.decks (e.g. 'kitchen')
 const fcList = () => { const hb = (window.HUB||{})[HWC]||{}; return (FCD && hb.decks && hb.decks[FCD]) || hb.flash || []; };
-function fcSay(){ const d = fcList()[FCI]; if (!d) return; try { FCA.pause(); FCA.src = d.a; FCA.currentTime = 0; const p = FCA.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} }
+function fcSay(){ const d = fcList()[FCI]; if (!d || !d.a) return; try { FCA.pause(); FCA.src = d.a; FCA.currentTime = 0; const p = FCA.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} }
 function fcShow(i){ const L = fcList(); if (!L.length) return; FCI = (i + L.length) % L.length; const d = L[FCI];
-  document.getElementById('fcImg').src = d.i; document.getElementById('fcW').textContent = d.w;
+  document.getElementById('fcImg').src = d.i; document.getElementById('fcW').textContent = d.w; document.querySelector('#fcBox .ctl .p').style.visibility = d.a ? '' : 'hidden';
   document.getElementById('fcN').textContent = (d.g ? d.g + ' · ' : '') + (LANG === 'it' ? 'Carta ' : 'Card ') + (FCI+1) + ' / ' + L.length; fcSay(); }
 function fcOpen(deck){ FCD = deck || null; document.getElementById('fcBox').classList.remove('hide'); fcShow(0); fcSaveOffline(); }
 // Save the whole deck (pictures and sounds) in the background, so it also works with no internet afterwards.
