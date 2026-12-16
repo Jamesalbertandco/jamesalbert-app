@@ -38,51 +38,63 @@ window.PRIVATE = {
     fashion: [
      {
       "w": "Tailored blazer",
-      "i": "images/private/fashion/fashion-tailored-blazer.jpg"
+      "i": "images/private/fashion/fashion-tailored-blazer.jpg",
+      "a": "audio/private/fashion/fashion-tailored-blazer.mp3"
      },
      {
       "w": "Bow-neck blouse",
-      "i": "images/private/fashion/fashion-bow-neck-blouse.jpg"
+      "i": "images/private/fashion/fashion-bow-neck-blouse.jpg",
+      "a": "audio/private/fashion/fashion-bow-neck-blouse.mp3"
      },
      {
       "w": "Cable-knit cardigan",
-      "i": "images/private/fashion/fashion-cable-knit-cardigan.jpg"
+      "i": "images/private/fashion/fashion-cable-knit-cardigan.jpg",
+      "a": "audio/private/fashion/fashion-cable-knit-cardigan.mp3"
      },
      {
       "w": "Button-up shirt",
-      "i": "images/private/fashion/fashion-button-up-shirt.jpg"
+      "i": "images/private/fashion/fashion-button-up-shirt.jpg",
+      "a": "audio/private/fashion/fashion-button-up-shirt.mp3"
      },
      {
       "w": "Roll-neck jumper",
-      "i": "images/private/fashion/fashion-roll-neck-jumper.jpg"
+      "i": "images/private/fashion/fashion-roll-neck-jumper.jpg",
+      "a": "audio/private/fashion/fashion-roll-neck-jumper.mp3"
      },
      {
       "w": "Crew-neck T-shirt",
-      "i": "images/private/fashion/fashion-crew-neck-t-shirt.jpg"
+      "i": "images/private/fashion/fashion-crew-neck-t-shirt.jpg",
+      "a": "audio/private/fashion/fashion-crew-neck-t-shirt.mp3"
      },
      {
       "w": "Wide-leg trousers",
-      "i": "images/private/fashion/fashion-wide-leg-trousers.jpg"
+      "i": "images/private/fashion/fashion-wide-leg-trousers.jpg",
+      "a": "audio/private/fashion/fashion-wide-leg-trousers.mp3"
      },
      {
       "w": "Pleated skirt",
-      "i": "images/private/fashion/fashion-pleated-skirt.jpg"
+      "i": "images/private/fashion/fashion-pleated-skirt.jpg",
+      "a": "audio/private/fashion/fashion-pleated-skirt.mp3"
      },
      {
       "w": "Straight-leg jeans",
-      "i": "images/private/fashion/fashion-straight-leg-jeans.jpg"
+      "i": "images/private/fashion/fashion-straight-leg-jeans.jpg",
+      "a": "audio/private/fashion/fashion-straight-leg-jeans.mp3"
      },
      {
       "w": "Wrap dress",
-      "i": "images/private/fashion/fashion-wrap-dress.jpg"
+      "i": "images/private/fashion/fashion-wrap-dress.jpg",
+      "a": "audio/private/fashion/fashion-wrap-dress.mp3"
      },
      {
       "w": "Trench coat",
-      "i": "images/private/fashion/fashion-trench-coat.jpg"
+      "i": "images/private/fashion/fashion-trench-coat.jpg",
+      "a": "audio/private/fashion/fashion-trench-coat.mp3"
      },
      {
       "w": "Leather biker jacket",
-      "i": "images/private/fashion/fashion-leather-biker-jacket.jpg"
+      "i": "images/private/fashion/fashion-leather-biker-jacket.jpg",
+      "a": "audio/private/fashion/fashion-leather-biker-jacket.mp3"
      }
     ]
   },
