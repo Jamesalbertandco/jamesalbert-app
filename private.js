@@ -35,6 +35,69 @@ window.PRIVATE = {
 
   // Flashcard decks for private students (opened from an item with deck: "<name>"). Same format as the hub decks.
   decks: {
+    // Same cards as the Adults hub "Around the City" deck (shared pictures and audio).
+    city: [
+     {
+      "w": "Traffic lights",
+      "i": "images/city/city-traffic-lights.jpg",
+      "a": "audio/city/city-traffic-lights.mp3"
+     },
+     {
+      "w": "Zebra crossing",
+      "i": "images/city/city-zebra-crossing.jpg",
+      "a": "audio/city/city-zebra-crossing.mp3"
+     },
+     {
+      "w": "Bus stop",
+      "i": "images/city/city-bus-stop.jpg",
+      "a": "audio/city/city-bus-stop.mp3"
+     },
+     {
+      "w": "Bus",
+      "i": "images/city/city-bus.jpg",
+      "a": "audio/city/city-bus.mp3"
+     },
+     {
+      "w": "Bicycle",
+      "i": "images/city/city-bicycle.jpg",
+      "a": "audio/city/city-bicycle.mp3"
+     },
+     {
+      "w": "Car",
+      "i": "images/city/city-car.jpg",
+      "a": "audio/city/city-car.mp3"
+     },
+     {
+      "w": "Bench",
+      "i": "images/city/city-bench.jpg",
+      "a": "audio/city/city-bench.mp3"
+     },
+     {
+      "w": "Tree",
+      "i": "images/city/city-tree.jpg",
+      "a": "audio/city/city-tree.mp3"
+     },
+     {
+      "w": "Litter bin",
+      "i": "images/city/city-litter-bin.jpg",
+      "a": "audio/city/city-litter-bin.mp3"
+     },
+     {
+      "w": "Postbox",
+      "i": "images/city/city-postbox.jpg",
+      "a": "audio/city/city-postbox.mp3"
+     },
+     {
+      "w": "Street lamp",
+      "i": "images/city/city-street-lamp.jpg",
+      "a": "audio/city/city-street-lamp.mp3"
+     },
+     {
+      "w": "Fountain",
+      "i": "images/city/city-fountain.jpg",
+      "a": "audio/city/city-fountain.mp3"
+     }
+    ],
     // Same cards as the Adults hub "At the Airport" deck (shared pictures and audio).
     airport: [
      {
@@ -163,6 +226,13 @@ window.PRIVATE = {
   },
 
   items: [
+    { student: "alide", teacher: "Teacher James", date: "2026-12-16",
+      title: { en: "Around the City – Vocabulary Flashcards", it: "In città – Flashcard di vocabolario" },
+      note:  { en: "Travel vocabulary: practise the 12 flashcards. Look at each picture, say the word out loud, then listen and check.",
+               it: "Vocabolario di viaggio: esercitati con le 12 flashcard. Guarda ogni immagine, di' la parola ad alta voce, poi ascolta e controlla." },
+      image: "/images/city/city-cover.jpg",
+      deck: "city" },
+
     { student: "alide", teacher: "Teacher James", date: "2026-12-16",
       title: { en: "At the Airport – Vocabulary Flashcards", it: "All'aeroporto – Flashcard di vocabolario" },
       note:  { en: "Travel vocabulary: practise the 12 flashcards. Look at each picture, say the word out loud, then listen and check.",
