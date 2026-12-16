@@ -1297,156 +1297,192 @@ window.HUB.AD.decks = Object.assign(window.HUB.AD.decks || {}, { kitchen: [
 
 
 // ---- Adult hub: Around the City, At the Bank, At the Airport flashcards (12 cards each), after Kitchen Flashcards ----
-// Audio: add "a": "audio/<deck>/<deck>-<word>.mp3" to each card when the ElevenLabs recordings are in.
+// Audio: ElevenLabs (Jamesalbert voice), one recording per deck split into words.
 window.HUB.AD.decks = Object.assign(window.HUB.AD.decks || {}, {
  city: [
   {
    "w": "Traffic lights",
-   "i": "images/city/city-traffic-lights.jpg"
+   "i": "images/city/city-traffic-lights.jpg",
+   "a": "audio/city/city-traffic-lights.mp3"
   },
   {
    "w": "Zebra crossing",
-   "i": "images/city/city-zebra-crossing.jpg"
+   "i": "images/city/city-zebra-crossing.jpg",
+   "a": "audio/city/city-zebra-crossing.mp3"
   },
   {
    "w": "Bus stop",
-   "i": "images/city/city-bus-stop.jpg"
+   "i": "images/city/city-bus-stop.jpg",
+   "a": "audio/city/city-bus-stop.mp3"
   },
   {
    "w": "Bus",
-   "i": "images/city/city-bus.jpg"
+   "i": "images/city/city-bus.jpg",
+   "a": "audio/city/city-bus.mp3"
   },
   {
    "w": "Bicycle",
-   "i": "images/city/city-bicycle.jpg"
+   "i": "images/city/city-bicycle.jpg",
+   "a": "audio/city/city-bicycle.mp3"
   },
   {
    "w": "Car",
-   "i": "images/city/city-car.jpg"
+   "i": "images/city/city-car.jpg",
+   "a": "audio/city/city-car.mp3"
   },
   {
    "w": "Bench",
-   "i": "images/city/city-bench.jpg"
+   "i": "images/city/city-bench.jpg",
+   "a": "audio/city/city-bench.mp3"
   },
   {
    "w": "Tree",
-   "i": "images/city/city-tree.jpg"
+   "i": "images/city/city-tree.jpg",
+   "a": "audio/city/city-tree.mp3"
   },
   {
    "w": "Litter bin",
-   "i": "images/city/city-litter-bin.jpg"
+   "i": "images/city/city-litter-bin.jpg",
+   "a": "audio/city/city-litter-bin.mp3"
   },
   {
    "w": "Postbox",
-   "i": "images/city/city-postbox.jpg"
+   "i": "images/city/city-postbox.jpg",
+   "a": "audio/city/city-postbox.mp3"
   },
   {
    "w": "Street lamp",
-   "i": "images/city/city-street-lamp.jpg"
+   "i": "images/city/city-street-lamp.jpg",
+   "a": "audio/city/city-street-lamp.mp3"
   },
   {
    "w": "Fountain",
-   "i": "images/city/city-fountain.jpg"
+   "i": "images/city/city-fountain.jpg",
+   "a": "audio/city/city-fountain.mp3"
   }
  ],
  bank: [
   {
    "w": "ATM",
-   "i": "images/bank/bank-atm.jpg"
+   "i": "images/bank/bank-atm.jpg",
+   "a": "audio/bank/bank-atm.mp3"
   },
   {
    "w": "Bank card",
-   "i": "images/bank/bank-bank-card.jpg"
+   "i": "images/bank/bank-bank-card.jpg",
+   "a": "audio/bank/bank-bank-card.mp3"
   },
   {
    "w": "Banknotes",
-   "i": "images/bank/bank-banknotes.jpg"
+   "i": "images/bank/bank-banknotes.jpg",
+   "a": "audio/bank/bank-banknotes.mp3"
   },
   {
    "w": "Laptop",
-   "i": "images/bank/bank-laptop.jpg"
+   "i": "images/bank/bank-laptop.jpg",
+   "a": "audio/bank/bank-laptop.mp3"
   },
   {
    "w": "Printer",
-   "i": "images/bank/bank-printer.jpg"
+   "i": "images/bank/bank-printer.jpg",
+   "a": "audio/bank/bank-printer.mp3"
   },
   {
    "w": "Desk phone",
-   "i": "images/bank/bank-desk-phone.jpg"
+   "i": "images/bank/bank-desk-phone.jpg",
+   "a": "audio/bank/bank-desk-phone.mp3"
   },
   {
    "w": "Calculator",
-   "i": "images/bank/bank-calculator.jpg"
+   "i": "images/bank/bank-calculator.jpg",
+   "a": "audio/bank/bank-calculator.mp3"
   },
   {
    "w": "Rubber stamp",
-   "i": "images/bank/bank-rubber-stamp.jpg"
+   "i": "images/bank/bank-rubber-stamp.jpg",
+   "a": "audio/bank/bank-rubber-stamp.mp3"
   },
   {
    "w": "Stapler",
-   "i": "images/bank/bank-stapler.jpg"
+   "i": "images/bank/bank-stapler.jpg",
+   "a": "audio/bank/bank-stapler.mp3"
   },
   {
    "w": "Safe",
-   "i": "images/bank/bank-safe.jpg"
+   "i": "images/bank/bank-safe.jpg",
+   "a": "audio/bank/bank-safe.mp3"
   },
   {
    "w": "Banknote counter",
-   "i": "images/bank/bank-banknote-counter.jpg"
+   "i": "images/bank/bank-banknote-counter.jpg",
+   "a": "audio/bank/bank-banknote-counter.mp3"
   },
   {
    "w": "Card terminal",
-   "i": "images/bank/bank-card-terminal.jpg"
+   "i": "images/bank/bank-card-terminal.jpg",
+   "a": "audio/bank/bank-card-terminal.mp3"
   }
  ],
  airport: [
   {
    "w": "Passport",
-   "i": "images/airport/airport-passport.jpg"
+   "i": "images/airport/airport-passport.jpg",
+   "a": "audio/airport/airport-passport.mp3"
   },
   {
    "w": "Boarding pass",
-   "i": "images/airport/airport-boarding-pass.jpg"
+   "i": "images/airport/airport-boarding-pass.jpg",
+   "a": "audio/airport/airport-boarding-pass.mp3"
   },
   {
    "w": "Suitcase",
-   "i": "images/airport/airport-suitcase.jpg"
+   "i": "images/airport/airport-suitcase.jpg",
+   "a": "audio/airport/airport-suitcase.mp3"
   },
   {
    "w": "Luggage trolley",
-   "i": "images/airport/airport-luggage-trolley.jpg"
+   "i": "images/airport/airport-luggage-trolley.jpg",
+   "a": "audio/airport/airport-luggage-trolley.mp3"
   },
   {
    "w": "Check-in desk",
-   "i": "images/airport/airport-check-in-desk.jpg"
+   "i": "images/airport/airport-check-in-desk.jpg",
+   "a": "audio/airport/airport-check-in-desk.mp3"
   },
   {
    "w": "Departures board",
-   "i": "images/airport/airport-departures-board.jpg"
+   "i": "images/airport/airport-departures-board.jpg",
+   "a": "audio/airport/airport-departures-board.mp3"
   },
   {
    "w": "Metal detector",
-   "i": "images/airport/airport-metal-detector.jpg"
+   "i": "images/airport/airport-metal-detector.jpg",
+   "a": "audio/airport/airport-metal-detector.mp3"
   },
   {
    "w": "Baggage scanner",
-   "i": "images/airport/airport-baggage-scanner.jpg"
+   "i": "images/airport/airport-baggage-scanner.jpg",
+   "a": "audio/airport/airport-baggage-scanner.mp3"
   },
   {
    "w": "Seats",
-   "i": "images/airport/airport-seats.jpg"
+   "i": "images/airport/airport-seats.jpg",
+   "a": "audio/airport/airport-seats.mp3"
   },
   {
    "w": "Aeroplane",
-   "i": "images/airport/airport-aeroplane.jpg"
+   "i": "images/airport/airport-aeroplane.jpg",
+   "a": "audio/airport/airport-aeroplane.mp3"
   },
   {
    "w": "Control tower",
-   "i": "images/airport/airport-control-tower.jpg"
+   "i": "images/airport/airport-control-tower.jpg",
+   "a": "audio/airport/airport-control-tower.mp3"
   },
   {
    "w": "Baggage carousel",
-   "i": "images/airport/airport-baggage-carousel.jpg"
+   "i": "images/airport/airport-baggage-carousel.jpg",
+   "a": "audio/airport/airport-baggage-carousel.mp3"
   }
  ]
 });
