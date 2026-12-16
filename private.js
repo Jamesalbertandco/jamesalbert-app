@@ -7,7 +7,7 @@
 // TO ADD HOMEWORK: put the PDF in homework/private/<student folder>/ and add ONE line to "items" below:
 //   { student: "sara", teacher: "Teacher Eleonora", date: "2026-12-14", title: "…", file: "…pdf" },
 // Optional extras on a line: note (text), video (.mp4 path), poster (.jpg shown before the video plays), videoSoon: true (shows "video coming soon"),
-// videos ([{t, src, poster}] for several videos), image (picture at the top), audio (.mp3 path), due (text). Text can be plain English, or { en: "…", it: "…" } for both languages.
+// deck (name of a flashcard deck below), videos ([{t, src, poster}] for several videos), image (picture at the top), audio (.mp3 path), due (text). Text can be plain English, or { en: "…", it: "…" } for both languages.
 // Newest items show first automatically. When a new line appears, that student gets a notification.
 // (January 2027: teachers' drop folder will add lines here automatically, in this same format.)
 
@@ -33,7 +33,68 @@ window.PRIVATE = {
     }
   },
 
+  // Flashcard decks for private students (opened from an item with deck: "<name>"). Same format as the hub decks.
+  decks: {
+    fashion: [
+     {
+      "w": "Tailored blazer",
+      "i": "images/private/fashion/fashion-tailored-blazer.jpg"
+     },
+     {
+      "w": "Bow-neck blouse",
+      "i": "images/private/fashion/fashion-bow-neck-blouse.jpg"
+     },
+     {
+      "w": "Cable-knit cardigan",
+      "i": "images/private/fashion/fashion-cable-knit-cardigan.jpg"
+     },
+     {
+      "w": "Button-up shirt",
+      "i": "images/private/fashion/fashion-button-up-shirt.jpg"
+     },
+     {
+      "w": "Roll-neck jumper",
+      "i": "images/private/fashion/fashion-roll-neck-jumper.jpg"
+     },
+     {
+      "w": "Crew-neck T-shirt",
+      "i": "images/private/fashion/fashion-crew-neck-t-shirt.jpg"
+     },
+     {
+      "w": "Wide-leg trousers",
+      "i": "images/private/fashion/fashion-wide-leg-trousers.jpg"
+     },
+     {
+      "w": "Pleated skirt",
+      "i": "images/private/fashion/fashion-pleated-skirt.jpg"
+     },
+     {
+      "w": "Straight-leg jeans",
+      "i": "images/private/fashion/fashion-straight-leg-jeans.jpg"
+     },
+     {
+      "w": "Wrap dress",
+      "i": "images/private/fashion/fashion-wrap-dress.jpg"
+     },
+     {
+      "w": "Trench coat",
+      "i": "images/private/fashion/fashion-trench-coat.jpg"
+     },
+     {
+      "w": "Leather biker jacket",
+      "i": "images/private/fashion/fashion-leather-biker-jacket.jpg"
+     }
+    ]
+  },
+
   items: [
+    { student: "alide", teacher: "Teacher James", date: "2026-12-16",
+      title: { en: "Fashion and Clothing – Vocabulary Flashcards", it: "Moda e abbigliamento – Flashcard di vocabolario" },
+      note:  { en: "Practise the 12 flashcards: look at each garment, say its name out loud, then listen and check. Then open the worksheet and write the name of each garment below its picture.",
+               it: "Esercitati con le 12 flashcard: guarda ogni capo, di' il nome ad alta voce, poi ascolta e controlla. Poi apri la scheda e scrivi il nome di ogni capo sotto l'immagine." },
+      deck: "fashion",
+      file: "/homework/private/28ac44c7/2026-12-16-fashion-and-clothing.pdf" },
+
     { student: "ines", teacher: "Teacher James", date: "2026-12-08",
       title: { en: "B2 First Writing – Mini Essay Practice", it: "B2 First Writing – Mini Essay Practice" },
       note:  { en: "Part 1: watch the four videos in order. Part 2: open the worksheet, choose ONE topic and practise writing a mini essay of 50–80 words using the phrase bank. In class you will write it on your own and we will mark it together.",

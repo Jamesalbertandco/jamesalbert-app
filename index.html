@@ -964,6 +964,7 @@ const TEXT = {
   pvAddS:    {en:"e.g. a brother or sister, with their own code", it:"es. un fratello o una sorella, con il suo codice"},
   pvOpen:    {en:"Open worksheet", it:"Apri la scheda"},
   pvMark:    {en:"Mark as done", it:"Segna come fatto"},
+  pvCards:   {en:"Practise flashcards", it:"Esercitati con le flashcard"},
   pvDone:    {en:"Done", it:"Fatto"},
   pvVidSoon: {en:"Video coming soon", it:"Video in arrivo"},
   pvNone:    {en:"No homework yet. You'll get a notification when your teacher adds some.", it:"Ancora nessun compito. Riceverai una notifica quando l'insegnante ne aggiungerà."},
@@ -1240,7 +1241,7 @@ function renderPv(){
         ${it.video ? `<video src="${esc(it.video)}"${it.poster ? ` poster="${esc(it.poster)}"` : ''} controls playsinline preload="metadata"></video>` : it.videoSoon ? `<p class="soonv">🎬 ${esc(T(TEXT.pvVidSoon))}</p>` : ''}
         ${(it.videos || []).map(v => `<div class="lb" style="margin:4px 0 6px">🎬 ${esc(pvTx(v.t))}</div><video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} controls playsinline preload="none"></video>`).join('')}
         ${it.audio ? `<audio src="${esc(it.audio)}" controls preload="none" style="width:100%;margin-bottom:10px"></audio>` : ''}
-        <div class="acts">${it.file ? `<button class="p" onclick="pdfOpen(${JSON.stringify(it.file).replace(/"/g,'&quot;')}, ${JSON.stringify(pvTx(it.title)).replace(/"/g,'&quot;')})">📄 ${esc(T(TEXT.pvOpen))}</button>` : ''}
+        <div class="acts">${it.deck ? `<button class="p" onclick="fcOpen('${esc(it.deck)}')">🃏 ${esc(T(TEXT.pvCards))}</button>` : ''}${it.file ? `<button class="p" onclick="pdfOpen(${JSON.stringify(it.file).replace(/"/g,'&quot;')}, ${JSON.stringify(pvTx(it.title)).replace(/"/g,'&quot;')})">📄 ${esc(T(TEXT.pvOpen))}</button>` : ''}
           <button class="tick${done ? ' on' : ''}" onclick="pvTick(${i})">${done ? '✓ ' + esc(T(TEXT.pvDone)) : esc(T(TEXT.pvMark))}</button></div>
       </div></div>`; }).join('') : `<div class="empty">${esc(T(TEXT.pvNone))}</div>`}
     <button class="lockit" onclick="pvLock()">${esc(T(TEXT.pvLock))}</button>`;
@@ -1455,7 +1456,7 @@ function vidPlay(src, id, h, title){
 function vidClose(){ document.getElementById('vidFrame').src = 'about:blank'; document.getElementById('vidBox').classList.add('hide'); }
 let FCI = 0; const FCA = new Audio();
 let FCD = null; // which deck is open: null = the hub's main deck (flash), or a named deck from hub.decks (e.g. 'kitchen')
-const fcList = () => { const hb = (window.HUB||{})[HWC]||{}; return (FCD && hb.decks && hb.decks[FCD]) || hb.flash || []; };
+const fcList = () => { const pd = (window.PRIVATE||{}).decks || {}; if (FCD && pd[FCD]) return pd[FCD]; const hb = (window.HUB||{})[HWC]||{}; return (FCD && hb.decks && hb.decks[FCD]) || hb.flash || []; };
 function fcSay(){ const d = fcList()[FCI]; if (!d || !d.a) return; try { FCA.pause(); FCA.src = d.a; FCA.currentTime = 0; const p = FCA.play(); if (p && p.catch) p.catch(()=>{}); } catch(e){} }
 function fcShow(i){ const L = fcList(); if (!L.length) return; FCI = (i + L.length) % L.length; const d = L[FCI];
   document.getElementById('fcImg').src = d.i; document.getElementById('fcW').textContent = d.w; document.querySelector('#fcBox .ctl .p').style.visibility = d.a ? '' : 'hidden';
