@@ -33,6 +33,8 @@
   #zoom img{width:180%;max-width:none;display:block}
   @media (min-width:900px){#zoom img{width:100%}}
   #zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+  #book img,#zoom img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+  body{-webkit-user-select:none;user-select:none}
 </style>
 </head>
 <body oncontextmenu="return false">
@@ -65,6 +67,9 @@ document.getElementById('title').textContent = B.title;
 document.getElementById('sub').textContent = B.sub || 'jamesalbert® Library';
 document.title = B.title + ' · jamesalbert®';
 document.getElementById('hint').textContent = IT ? 'Scorri o tocca l’angolo della pagina per girarla' : 'Swipe or tap the page corner to turn';
+
+// Pages are for reading in the app only: no right-click, drag or long-press saving of page images.
+['contextmenu','dragstart'].forEach(ev => document.addEventListener(ev, e => { if (e.target.closest('#book,#zoom')) e.preventDefault(); }));
 
 // Page-turn sound (Web Audio for instant playback; plain <audio> as fallback). Remembered on/off.
 const sndBtn = document.getElementById('snd');
@@ -110,7 +115,8 @@ function build() {
   const spreadW = portrait ? pageW : pageW * 2;
   if (spreadW > availW) { const k = availW / spreadW; pageW *= k; pageH *= k; }
   stage.style.height = availH + 'px';
-  const start = pf ? pf.getCurrentPageIndex() : 0;
+  const startQ = Math.max(0, Math.min(B.pages - 1, (+new URLSearchParams(location.search).get('page') || 1) - 1));
+  const start = pf ? pf.getCurrentPageIndex() : startQ;
   if (pf) { pf.destroy(); stage.insertAdjacentHTML('afterbegin', '<div id="book"></div>'); }
   pf = new St.PageFlip(document.getElementById('book'), {
     width: Math.round(pageW), height: Math.round(pageH), size: 'fixed', startPage: start,

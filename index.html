@@ -965,6 +965,7 @@ const TEXT = {
   pvOpen:    {en:"Open worksheet", it:"Apri la scheda"},
   pvMark:    {en:"Mark as done", it:"Segna come fatto"},
   pvCards:   {en:"Practise flashcards", it:"Esercitati con le flashcard"},
+  hwBook:    {en:"Open the book at page {p}", it:"Apri il libro a pagina {p}"},
   pvDone:    {en:"Done", it:"Fatto"},
   pvVidSoon: {en:"Video coming soon", it:"Video in arrivo"},
   pvNone:    {en:"No homework yet. You'll get a notification when your teacher adds some.", it:"Ancora nessun compito. Riceverai una notifica quando l'insegnante ne aggiungerà."},
@@ -1341,6 +1342,7 @@ function hwCard(cur){
       <div class="sp"><small>${esc(T(TEXT.hwSpeed))}</small>${[[0.75,TEXT.hwSlow],[0.9,TEXT.hwMed],[1,TEXT.hwNorm]].map(([r,l]) =>
         `<button data-r="${r}" class="${r === HWA_RATE ? 'on' : ''}" onclick="hwaRate(this)">${esc(T(l))}</button>`).join('')}</div>
       <p class="tip">${esc(T(TEXT.hwTip))}</p></div>` : ''}
+    ${cur.book ? `<button class="btn navy dl" onclick="openReader('${esc(cur.book)}', ${+cur.page || 1})">📖 ${esc(T(TEXT.hwBook).replace('{p}', cur.page || 1))}</button>` : ''}
     ${cur.file ? `<a class="btn navy dl" href="${esc(cur.file)}" target="_blank" rel="noopener">⬇ ${esc(T(TEXT.hwDl))}</a>` : ''}</div></div>`;
 }
 function hwSaveOffline(cur){ if (!navigator.onLine) return; [cur.image, cur.poster, cur.audio, cur.video, cur.file, ...(cur.videos||[]).flatMap(v => [v.poster, v.src])].forEach(u => { if (!u || !u.startsWith('/')) return; (window.caches ? caches.match(u, {ignoreSearch:true}) : Promise.resolve(null)).then(h => { if (!h) fetch(u).catch(() => {}); }).catch(() => {}); }); } // only downloads what isn't saved yet
@@ -1680,7 +1682,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:' && location.h
 <div class="bkov" id="bkov"><div class="bar"><button onclick="closeBook()">‹ Back</button><b id="bkttl">Book a lesson</b><a id="bkext" href="#" target="_blank" rel="noopener">Open in browser</a></div><iframe id="bkfr" title="Booking" loading="lazy" allow="payment *"></iframe></div>
 <script>
 function openBook(u,t){document.getElementById('bkttl').textContent=t||(typeof LANG!=='undefined'&&LANG==='it'?'Prenota una lezione':'Book a lesson');document.getElementById('bkfr').src=u;document.getElementById('bkext').href=u;document.getElementById('bkov').classList.add('on')}
-function openReader(id){var f=document.getElementById('rdfr');f.src='reader.html?book='+encodeURIComponent(id)+'&lang='+(typeof LANG!=='undefined'?LANG:'en');document.getElementById('rdov').classList.add('on');try{HWA.pause()}catch(e){}}
+function openReader(id,page){var f=document.getElementById('rdfr');f.src='reader.html?book='+encodeURIComponent(id)+'&lang='+(typeof LANG!=='undefined'?LANG:'en')+(page>1?'&page='+page:'');document.getElementById('rdov').classList.add('on');try{HWA.pause()}catch(e){}}
 function closeReader(){document.getElementById('rdov').classList.remove('on');document.getElementById('rdfr').src='about:blank'}
 addEventListener('message',function(e){if(e.origin===location.origin&&e.data&&e.data.ja==='closeReader')closeReader()});
 function closeBook(){document.getElementById('bkov').classList.remove('on');document.getElementById('bkfr').src='about:blank'}

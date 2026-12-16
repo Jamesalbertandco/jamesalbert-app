@@ -28,6 +28,13 @@ window.HOMEWORK = {
         file:  "https://www.jamesalbert.it/s/Opposite_Words_Homework_jamesalbert.pdf" }
     ] },
   AD: { teacher: "", codeHash: "7d073e3756e277ca02c271320cb796e7f2ad39b3a0920d32382fcf6617aa8b7d", items: [
+      { date: "2026-12-16", both: true,
+        title: { en: "To Be – Inglese per Tutti 1, pages 14–16", it: "To Be – Inglese per Tutti 1, pagine 14–16" },
+        note:  { en: "Welcome to our first textbook: Inglese per Tutti 1! For this homework, study and practise the To Be unit, pages 14–16. Write your answers on a separate sheet of paper for now. I'll have printed copies of the book ready for our first lesson in January, and then you can complete the pages in your own book. We won't work through the whole book: I'll choose the topics we use most in conversation, and we'll practise them in the grammar part of our lessons.",
+                 it: "Benvenuti al nostro primo libro di testo: Inglese per Tutti 1! Per questi compiti, studiate e fate gli esercizi dell'unità To Be, pagine 14–16. Per ora scrivete le risposte su un foglio a parte. Alla prima lezione di gennaio avrò le copie stampate del libro, e potrete completare le pagine direttamente sul vostro libro. Non faremo tutto il libro: sceglierò gli argomenti che usiamo di più nella conversazione e li eserciteremo nella parte di grammatica delle lezioni." },
+        due:   { en: "Due Wednesday 13 January 2027", it: "Da consegnare mercoledì 13 gennaio 2027" },
+        image: "/homework/AD/2026-12-16-to-be.jpg",
+        book:  "inglese-per-tutti-1", page: 14 },
       { date: "2026-11-18",
         title: { en: "My Culture Presentation", it: "My Culture Presentation – la mia cultura" },
         note:  { en: "Prepare a 1–2 minute presentation. Introduce yourself in two or three sentences, give 10 short facts about a culture you find interesting (one sentence each), then finish with “Thank you for listening!” Listen to the example and follow the same structure.",
