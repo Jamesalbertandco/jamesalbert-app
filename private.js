@@ -35,6 +35,69 @@ window.PRIVATE = {
 
   // Flashcard decks for private students (opened from an item with deck: "<name>"). Same format as the hub decks.
   decks: {
+    // Same cards as the Adults hub "At the Airport" deck (shared pictures and audio).
+    airport: [
+     {
+      "w": "Passport",
+      "i": "images/airport/airport-passport.jpg",
+      "a": "audio/airport/airport-passport.mp3"
+     },
+     {
+      "w": "Boarding pass",
+      "i": "images/airport/airport-boarding-pass.jpg",
+      "a": "audio/airport/airport-boarding-pass.mp3"
+     },
+     {
+      "w": "Suitcase",
+      "i": "images/airport/airport-suitcase.jpg",
+      "a": "audio/airport/airport-suitcase.mp3"
+     },
+     {
+      "w": "Luggage trolley",
+      "i": "images/airport/airport-luggage-trolley.jpg",
+      "a": "audio/airport/airport-luggage-trolley.mp3"
+     },
+     {
+      "w": "Check-in desk",
+      "i": "images/airport/airport-check-in-desk.jpg",
+      "a": "audio/airport/airport-check-in-desk.mp3"
+     },
+     {
+      "w": "Departures board",
+      "i": "images/airport/airport-departures-board.jpg",
+      "a": "audio/airport/airport-departures-board.mp3"
+     },
+     {
+      "w": "Metal detector",
+      "i": "images/airport/airport-metal-detector.jpg",
+      "a": "audio/airport/airport-metal-detector.mp3"
+     },
+     {
+      "w": "Baggage scanner",
+      "i": "images/airport/airport-baggage-scanner.jpg",
+      "a": "audio/airport/airport-baggage-scanner.mp3"
+     },
+     {
+      "w": "Seats",
+      "i": "images/airport/airport-seats.jpg",
+      "a": "audio/airport/airport-seats.mp3"
+     },
+     {
+      "w": "Aeroplane",
+      "i": "images/airport/airport-aeroplane.jpg",
+      "a": "audio/airport/airport-aeroplane.mp3"
+     },
+     {
+      "w": "Control tower",
+      "i": "images/airport/airport-control-tower.jpg",
+      "a": "audio/airport/airport-control-tower.mp3"
+     },
+     {
+      "w": "Baggage carousel",
+      "i": "images/airport/airport-baggage-carousel.jpg",
+      "a": "audio/airport/airport-baggage-carousel.mp3"
+     }
+    ],
     fashion: [
      {
       "w": "Tailored blazer",
@@ -100,6 +163,13 @@ window.PRIVATE = {
   },
 
   items: [
+    { student: "alide", teacher: "Teacher James", date: "2026-12-16",
+      title: { en: "At the Airport – Vocabulary Flashcards", it: "All'aeroporto – Flashcard di vocabolario" },
+      note:  { en: "Travel vocabulary: practise the 12 flashcards. Look at each picture, say the word out loud, then listen and check.",
+               it: "Vocabolario di viaggio: esercitati con le 12 flashcard. Guarda ogni immagine, di' la parola ad alta voce, poi ascolta e controlla." },
+      image: "/images/airport/airport-cover.jpg",
+      deck: "airport" },
+
     { student: "alide", teacher: "Teacher James", date: "2026-12-16",
       title: { en: "Fashion and Clothing – Vocabulary Flashcards", it: "Moda e abbigliamento – Flashcard di vocabolario" },
       note:  { en: "Practise the 12 flashcards: look at each garment, say its name out loud, then listen and check. Then open the worksheet and write the name of each garment below its picture.",
