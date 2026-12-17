@@ -80,8 +80,8 @@ function loadSound() {
   if (ctx) return;
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    fetch('audio/page-flip.mp3').then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a, b => buf = b)).catch(() => {});
-  } catch (e) { fallback = new Audio('audio/page-flip.mp3'); }
+    fetch('audio/page-turn-e.mp3').then(r => r.arrayBuffer()).then(a => ctx.decodeAudioData(a, b => buf = b)).catch(() => {});
+  } catch (e) { fallback = new Audio('audio/page-turn-e.mp3'); }
 }
 function playFlip() {
   if (!soundOn) return;
@@ -91,7 +91,7 @@ function playFlip() {
     const s = ctx.createBufferSource(), g = ctx.createGain();
     s.buffer = buf; s.playbackRate.value = 0.92 + Math.random() * 0.16; g.gain.value = 0.85;
     s.connect(g).connect(ctx.destination); s.start();
-  } else { (fallback || (fallback = new Audio('audio/page-flip.mp3'))).currentTime = 0; fallback.play().catch(() => {}); }
+  } else { (fallback || (fallback = new Audio('audio/page-turn-e.mp3'))).currentTime = 0; fallback.play().catch(() => {}); }
 }
 // Browsers only allow sound after the first touch, so unlock it then.
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { loadSound(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, {once: true, passive: true}));
