@@ -970,6 +970,9 @@ const TEXT = {
   pvVidSoon: {en:"Video coming soon", it:"Video in arrivo"},
   pvNone:    {en:"No homework yet. You'll get a notification when your teacher adds some.", it:"Ancora nessun compito. Riceverai una notifica quando l'insegnante ne aggiungerà."},
   pvNfS:     {en:"We'll tell you when your teacher adds new homework.", it:"Ti avvisiamo quando l'insegnante aggiunge nuovi compiti."},
+  pvTView: {en:'Teacher view', it:'Vista insegnante'},
+  pvTOff: {en:'Sign out of teacher view', it:'Esci dalla vista insegnante'},
+  pvTOffS: {en:'Removes the master code from this phone', it:'Rimuove il codice master da questo telefono'},
   pvLock:    {en:"Remove this page from this phone", it:"Rimuovi questa pagina da questo telefono"},
   pvLoading: {en:"Opening…", it:"Apertura…"},
   pvPdfErr:  {en:"The worksheet couldn't open here.", it:"Non è stato possibile aprire la scheda qui."},
@@ -1172,9 +1175,14 @@ const PVK = 'ja-pv';                                    // stores "<student id>|
 const pvTx = x => typeof x === 'string' ? x : T(x || '');
 // A phone can hold several students (e.g. a parent with two children): PVK = "id|hash,id|hash".
 let PV_CUR = '';
+const PVT = 'ja-pv-teacher';                            // teacher master code: stores its hash; opens every student
+function pvTeacher(){ const P = window.PRIVATE; if (!P || !P.teachers) return ''; let h = ''; try { h = localStorage.getItem(PVT) || ''; } catch(e){}
+  return Object.keys(P.teachers).find(k => P.teachers[k] === h) || ''; }
+function pvTeacherOff(){ try { localStorage.removeItem(PVT); } catch(e){} PV_CUR = ''; renderHwList(); go('homework'); }
 function pvAll(){
   const P = window.PRIVATE; if (!P) return [];
   let v = ''; try { v = localStorage.getItem(PVK) || ''; } catch(e){}
+  if (pvTeacher()) return Object.keys(P.students).map(id => Object.assign({id}, P.students[id]));
   return v.split(',').filter(Boolean).map(e => { const [id, h] = e.split('|'), st = P.students[id];
     return st && st.codeHash === h ? Object.assign({id}, st) : null; }).filter(Boolean);
 }
@@ -1194,12 +1202,14 @@ function renderPvSection(){
     const badge = latest && latest > pvSeen(me.id) ? `<span class="badge new">${esc(T(TEXT.hwNew))}</span>` : `<span class="badge">${esc(T(TEXT.hwOpen))}</span>`;
     return `<a class="row hwc pvrow" href="#" onclick="pvOpen('${me.id}');return false"><div class="ic">${esc(me.first[0])}</div>
       <div class="t"><b>${esc(T(TEXT.pvHw).replace('{n}', me.first))}</b><span>${esc(pvTx(me.course))} · ${esc(me.teacher)}</span></div>${badge}</a>`; }).join('');
-  row += all.length
+  row += pvTeacher() ? '' : all.length
     ? `<a class="row hwc pvrow pvadd" href="#" onclick="pvAsk();return false"><div class="ic">+</div>
       <div class="t"><b>${esc(T(TEXT.pvAddT))}</b><span>${esc(T(TEXT.pvAddS))}</span></div></a>`
     : `<a class="row hwc pvrow" href="#" onclick="pvAsk();return false"><div class="ic">1:1</div>
       <div class="t"><b>${esc(T(TEXT.pvRowT))}</b><span>${esc(T(TEXT.pvRowS))}</span></div><span class="badge lock">🔒 ${esc(T(TEXT.hwLocked))}</span></a>`;
-  el.innerHTML = `<div class="pvh">${esc(T(TEXT.pvHead))}</div><div class="list">${row}</div>`;
+  if (pvTeacher()) row += `<a class="row hwc pvrow pvadd" href="#" onclick="pvTeacherOff();return false"><div class="ic">🔑</div>
+      <div class="t"><b>${esc(T(TEXT.pvTOff))}</b><span>${esc(T(TEXT.pvTOffS))}</span></div></a>`;
+  el.innerHTML = `<div class="pvh">${esc(T(TEXT.pvHead))}${pvTeacher() ? ' · ' + esc(T(TEXT.pvTView)) : ''}</div><div class="list">${row}</div>`;
 }
 function pvAsk(){
   CODE_MODE = 'pv';
@@ -1213,6 +1223,9 @@ async function pvCheck(){
   const box = document.getElementById('codeBox'), v = box.querySelector('input').value.toLowerCase().replace(/[^a-z0-9]/g,'');
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('PV:' + v));
   const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2,'0')).join('');
+  const TC = (window.PRIVATE||{}).teachers || {};
+  if (Object.keys(TC).some(k => TC[k] === hex)) { try { localStorage.setItem(PVT, hex); } catch(e){}
+    box.classList.add('hide'); CODE_MODE = 'class'; renderHwList(); go('homework'); return; }
   const S = (window.PRIVATE||{}).students || {}, id = Object.keys(S).find(k => S[k].codeHash === hex);
   if (!id) { box.querySelector('.err').textContent = T(TEXT.hwWrong); return; }
   const list = pvAll().filter(s => s.id !== id); list.push(Object.assign({id}, S[id])); pvSave(list);
@@ -1245,7 +1258,7 @@ function renderPv(){
         <div class="acts">${it.deck ? `<button class="p" onclick="fcOpen('${esc(it.deck)}')">🃏 ${esc(T(TEXT.pvCards))}</button>` : ''}${it.file ? `<button class="p" onclick="pdfOpen(${JSON.stringify(it.file).replace(/"/g,'&quot;')}, ${JSON.stringify(pvTx(it.title)).replace(/"/g,'&quot;')})">📄 ${esc(T(TEXT.pvOpen))}</button>` : ''}
           <button class="tick${done ? ' on' : ''}" onclick="pvTick(${i})">${done ? '✓ ' + esc(T(TEXT.pvDone)) : esc(T(TEXT.pvMark))}</button></div>
       </div></div>`; }).join('') : `<div class="empty">${esc(T(TEXT.pvNone))}</div>`}
-    <button class="lockit" onclick="pvLock()">${esc(T(TEXT.pvLock))}</button>`;
+    ${pvTeacher() ? '' : `<button class="lockit" onclick="pvLock()">${esc(T(TEXT.pvLock))}</button>`}`;
   items.forEach(it => { if (it.file && navigator.onLine && window.caches) caches.match(it.file).then(h => { if (!h) fetch(it.file).catch(() => {}); }); });
 }
 // Notifications for one private student: tag "pv" = student id (the push is sent only to that tag).

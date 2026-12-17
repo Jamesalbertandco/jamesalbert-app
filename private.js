@@ -12,6 +12,11 @@
 // (January 2027: teachers' drop folder will add lines here automatically, in this same format.)
 
 window.PRIVATE = {
+  // Teacher master codes: one code opens EVERY private student's page (for James and chosen teachers).
+  // One line per person, so a single teacher's access can be removed without changing the others.
+  teachers: {
+    james: "b5582bf7b52bb5372f2010e320707246e219dbe47b2f38edff4dbb80e1f35ce5"
+  },
   students: {
     sara: {
       first: "Sara",
