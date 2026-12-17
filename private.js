@@ -15,7 +15,11 @@ window.PRIVATE = {
   // Teacher master codes: one code opens EVERY private student's page (for James and chosen teachers).
   // One line per person, so a single teacher's access can be removed without changing the others.
   teachers: {
-    james: "b5582bf7b52bb5372f2010e320707246e219dbe47b2f38edff4dbb80e1f35ce5"
+    james: "b5582bf7b52bb5372f2010e320707246e219dbe47b2f38edff4dbb80e1f35ce5",
+    arianna: "50d3161ffa0d14af91eb50f12fda00f611c9ff8f06b8d31ee622a0b71d81961d",
+    eleonora: "74f9a6ac52dfa589f1b835384a946c6c83de03b1f181d8ff78e4c07cc54bbe41",
+    diana: "af55378e2210fec34201ff5a042448697b18ea878404b89aa2959a7cce4385cc",
+    barbara: "ca1c9ae32ddc2e857c78091e62927bce48737d38b35f18ed3770dde7d938267c"
   },
   students: {
     sara: {
