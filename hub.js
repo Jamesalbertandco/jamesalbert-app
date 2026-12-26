@@ -1488,3 +1488,31 @@ window.HUB.AD.decks = Object.assign(window.HUB.AD.decks || {}, {
 });
 (function(){ const m = window.HUB.AD.material; let i = m.findIndex(x => x.deck === 'kitchen'); if (i < 0) i = m.findIndex(x => x.title === 'Food Flashcards');
   [{"title": "Around the City Flashcards", "type": "flash", "deck": "city", "meta": "Vocabulary · Around the City", "desc": {"en": "12 cards: traffic lights, zebra crossing, bus stop and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: semaforo, strisce pedonali, fermata dell’autobus e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/city/city-cover.jpg"}, {"title": "At the Bank Flashcards", "type": "flash", "deck": "bank", "meta": "Vocabulary · At the Bank", "desc": {"en": "12 cards: ATM, bank card, banknotes and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: bancomat, carta bancaria, banconote e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/bank/bank-cover.jpg"}, {"title": "At the Airport Flashcards", "type": "flash", "deck": "airport", "meta": "Vocabulary · At the Airport", "desc": {"en": "12 cards: passport, boarding pass, suitcase and more. Look at the picture, say the word out loud, then listen and check.", "it": "12 carte: passaporto, carta d’imbarco, valigia e altro. Guarda l’immagine, di’ la parola ad alta voce, poi ascolta e controlla."}, "image": "/images/airport/airport-cover.jpg"}].forEach(x => { if (!m.some(y => y.deck === x.deck)) m.splice(++i, 0, x); }); })();
+
+// ---- Class 1 hub (ages 3–5): class material from the website's Class 1 page (Dec 2026) ----
+window.HUB.C1 = { flash: [], material: [
+  { title: "This Is Me!", type: "video", meta: "Song · Body parts · Movement",
+    desc: { it: "Cantiamo e impariamo le parti del corpo in inglese attraverso gesti e movimento.", en: "Let's sing and learn the parts of the body in English with actions and movement." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/49393768-6f56-4a96-ad00-29c55aba5eae/This+Is+Me+Felt-Style+Cartoon+Thumbnail.png?format=1000w",
+    vimeo: "https://vimeo.com/1239430921/9bcf08e0d8" },
+  { title: "ABCD – Alphabet Song", type: "video", meta: "Song · Alphabet · Phonics",
+    desc: { it: "Cantiamo insieme per riconoscere le prime lettere dell’alfabeto inglese: A, B, C e D.", en: "Let's sing together to recognise the first letters of the English alphabet: A, B, C and D." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/7ce80d7b-4750-4e29-ad34-0f23b8353d89/ABC+Rainbow+Dance+Party.png?format=1000w",
+    vimeo: "https://vimeo.com/1239430855/ed13e41788" },
+  { title: "Parts of the Face", type: "video", meta: "Video · Face vocabulary",
+    desc: { it: "Ripassiamo le parti del viso in inglese.", en: "Let's review the parts of the face in English." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/31fd5013-3787-4d92-ba9b-635d9bf380a2/Parts+of+the+Face+Educational+Poster.png?format=1000w",
+    vimeo: "https://vimeo.com/1235720669/e7b1ce674e" },
+  { title: "ABC Learning Adventure", type: "video", meta: "Video · ABC · Letters",
+    desc: { it: "Impariamo e ripassiamo l’alfabeto inglese.", en: "Let's learn and review the English alphabet." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/1ac6b973-6c0a-46d6-8acd-0a03833d84ef/A%2C+B%2C+C+Learning+Adventure.png?format=1000w",
+    vimeo: "https://vimeo.com/1239219805/a4de4e8539" },
+  { title: "Food Vocabulary", type: "pdf", meta: "Worksheet · Food",
+    desc: { it: "Scheda illustrata da scaricare e ripassare a casa.", en: "An illustrated worksheet to review at home." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/7b45f187-624f-41a6-a753-b13d5242f443/Food+Vocabulary+Worksheet+for+Class+1.png?format=1000w",
+    link: "https://www.jamesalbert.it/s/Untitled-design.pdf" },
+  { title: "Body Parts", type: "pdf", meta: "Worksheet · The body",
+    desc: { it: "Scheda illustrata delle parti del corpo da scaricare.", en: "An illustrated worksheet of the parts of the body." },
+    image: "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/bf6368e0-c8b9-4ace-abe8-e48acee4d69d/Colorful+Body+Parts+Worksheet+Poster.png?format=1000w",
+    link: "https://www.jamesalbert.it/s/Untitled-design-1.pdf" }
+]};
