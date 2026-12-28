@@ -2362,7 +2362,7 @@ window.LIBRARY = [
 }
 ];
 
-// ---- Class 1: books on the website waiting for publishing permission (Dec 2026) — shown as Coming soon, no links ----
+// ---- Class 1 & Class 2: books on the website waiting for publishing permission (Dec 2026) — shown as Coming soon, no links ----
 window.LIBRARY.push(...[
  {
   "title": "Home for a Night",
