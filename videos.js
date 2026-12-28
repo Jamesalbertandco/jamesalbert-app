@@ -101,7 +101,6 @@ window.VIDEOS = [
    "AD",
    "TG"
   ],
-  "soon": true,
   "title": "Abraham Lincoln",
   "meta": "Biography · History & Culture · English listening",
   "desc": {
@@ -121,7 +120,6 @@ window.VIDEOS = [
    "AD",
    "TG"
   ],
-  "soon": true,
   "title": "Nikola Tesla",
   "meta": "Biography · History & Culture · English listening",
   "desc": {
@@ -141,7 +139,6 @@ window.VIDEOS = [
    "AD",
    "TG"
   ],
-  "soon": true,
   "title": "Rosa Parks",
   "meta": "Biography · History & Culture · English listening",
   "desc": {
@@ -161,7 +158,6 @@ window.VIDEOS = [
    "AD",
    "TG"
   ],
-  "soon": true,
   "title": "Neil Armstrong",
   "meta": "Biography · History & Culture · English listening",
   "desc": {
