@@ -2371,7 +2371,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Vocabulary · Picture comprehension",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/bc2117af-45c9-4141-9010-9e794fa6c494/Home+for+a+Night_+Woodland+Adventure.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2382,7 +2383,8 @@ window.LIBRARY.push(...[
   "focus": "Phonics · Reading aloud · Vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6c99a059-c24d-40d4-b698-93e6e351fe6f/Toads+in+the+Road_+A+Frog%E2%80%99s+Adventure.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2393,7 +2395,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Winter vocabulary · Observation",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/b0f46dd8-1c77-4f72-8e86-68711de3176d/Big+Feet_+Winter+Friends.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2404,7 +2407,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Insects vocabulary · Observation",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/ae2aa6cd-758e-45dd-a3e3-444fe69dc2bd/Big%2C+Bad+Bug+Garden+Adventure.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2415,7 +2419,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Everyday vocabulary · Speaking",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/741ef58a-f2ab-4f44-929f-ead44d6a0602/The+Haircut_+A+Cozy+Salon+Scene.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2426,7 +2431,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Questions · Comprehension",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6634cc82-5f9a-4b15-a34d-f821de2393e9/Thoughtful+Quiz+Adventure.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2437,7 +2443,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Weather vocabulary · Comprehension",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/062a8607-5e7f-4bf5-9d58-475d90a6080c/Everyone+Gets+Wet%21.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2448,7 +2455,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Colours · Storytelling",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/ff97fa2d-ba13-418f-8e2b-a8e43027f41d/The+Dragon+Balloon+Storybook+Cover.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2459,7 +2467,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Action verbs · Can / Can’t",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6b33a235-42b9-4409-a33f-58a5ad345e30/Dad%2C+Can+You+Do+This_.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2470,7 +2479,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Face vocabulary · Feelings",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/79f7ace2-729d-4590-8ba6-b874e31d935c/Spots%21+A+Bathroom+Mirror+Mystery.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2481,7 +2491,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Family · Action verbs",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/0ab8f968-c9e3-431f-a071-31d30301084c/No+Tricks%2C+Gran%21.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2492,7 +2503,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Colours · Action verbs",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/82b6d1d5-0abc-401c-b9a4-dbcb816d5dcc/Painting+the+Loft.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2503,7 +2515,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Toys · Party vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/f0d40774-dca6-41af-ad66-448fb4a21193/The+Toys%E2%80%99+Party+Tea+Time.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2514,7 +2527,8 @@ window.LIBRARY.push(...[
   "focus": "Phonics · Sea vocabulary · Reading aloud",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/f019b757-a087-4021-aba6-6eb543b71154/Joan+and+the+Moon_+Night+Sail.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2525,7 +2539,8 @@ window.LIBRARY.push(...[
   "focus": "Phonics · Materials · Action verbs",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/850ad311-9f0f-4e57-9b1d-f5b6fe49c756/Silver+Foil+Rocket.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2536,7 +2551,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Questions · Nature vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6720ba23-483f-4d09-ae40-da6f89a06bda/Can+You+See+Me_.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2547,7 +2563,8 @@ window.LIBRARY.push(...[
   "focus": "Phonics · Food vocabulary · Cooking verbs",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/fcd75c5c-1999-4297-8a94-ac20acd09c19/Leek+Hotpot_+A+Cheery+Cooking+Adventure.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  },
@@ -2558,7 +2575,8 @@ window.LIBRARY.push(...[
   "focus": "Reading · Everyday vocabulary · Simple sentences",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/121b1d57-adc7-4e3a-a66e-0d1142b5ae13/Vintage+Read+With+Dick+and+Jane+Cover.png?format=750w",
   "classes": [
-   "C1"
+   "C1",
+   "C2"
   ],
   "soon": true
  }
