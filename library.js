@@ -2361,3 +2361,205 @@ window.LIBRARY = [
  "link": "https://books.jamesalbert.it/books/yncc/"
 }
 ];
+
+// ---- Class 1: books on the website waiting for publishing permission (Dec 2026) — shown as Coming soon, no links ----
+window.LIBRARY.push(...[
+ {
+  "title": "Home for a Night",
+  "meta": "Oxford Reading Tree · Explore",
+  "desc": "Una storia illustrata che invita i bambini a osservare le immagini, seguire una piccola avventura e scoprire nuove parole legate alla natura, agli oggetti quotidiani e alla collaborazione.",
+  "focus": "Reading · Vocabulary · Picture comprehension",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/bc2117af-45c9-4141-9010-9e794fa6c494/Home+for+a+Night_+Woodland+Adventure.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Toads in the Road",
+  "meta": "Oxford Reading Tree · Phonics",
+  "desc": "Una lettura illustrata per esercitare i suoni dell’inglese e imparare parole legate agli animali e alla strada. Le immagini aiutano i bambini a fare previsioni e a raccontare ciò che vedono.",
+  "focus": "Phonics · Reading aloud · Vocabulary",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6c99a059-c24d-40d4-b698-93e6e351fe6f/Toads+in+the+Road_+A+Frog%E2%80%99s+Adventure.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Big Feet",
+  "meta": "Oxford Reading Tree · Early reading",
+  "desc": "Una lettura illustrata ambientata in un paesaggio invernale. I bambini possono osservare i personaggi, descrivere i loro vestiti e allenarsi a riconoscere parole ed espressioni semplici in inglese.",
+  "focus": "Reading · Winter vocabulary · Observation",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/b0f46dd8-1c77-4f72-8e86-68711de3176d/Big+Feet_+Winter+Friends.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Big, Bad Bug",
+  "meta": "Early reading · Nature & insects",
+  "desc": "Una lettura illustrata dedicata al mondo dei piccoli insetti. Attraverso immagini e parole semplici, i bambini possono esercitarsi nella lettura in inglese e imparare a descrivere ciò che osservano.",
+  "focus": "Reading · Insects vocabulary · Observation",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/ae2aa6cd-758e-45dd-a3e3-444fe69dc2bd/Big%2C+Bad+Bug+Garden+Adventure.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "The Haircut",
+  "meta": "Early reading · Everyday life",
+  "desc": "Una lettura illustrata sul tema del taglio di capelli e delle situazioni quotidiane. Un’occasione per imparare parole utili, osservare i personaggi e allenarsi a leggere semplici frasi in inglese.",
+  "focus": "Reading · Everyday vocabulary · Speaking",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/741ef58a-f2ab-4f44-929f-ead44d6a0602/The+Haircut_+A+Cozy+Salon+Scene.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Quiz",
+  "meta": "Early reading · Questions & answers",
+  "desc": "Una lettura illustrata per stimolare la curiosità e la comprensione dell’inglese. I bambini possono esercitarsi con domande, risposte e vocaboli semplici, osservando le immagini e raccontando ciò che capiscono.",
+  "focus": "Reading · Questions · Comprehension",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6634cc82-5f9a-4b15-a34d-f821de2393e9/Thoughtful+Quiz+Adventure.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Everyone Got Wet",
+  "meta": "Early reading · Weather & water",
+  "desc": "Una lettura illustrata per scoprire parole ed espressioni legate all’acqua, alla pioggia e alle piccole avventure quotidiane. I bambini possono osservare le immagini e raccontare in inglese che cosa succede ai personaggi.",
+  "focus": "Reading · Weather vocabulary · Comprehension",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/062a8607-5e7f-4bf5-9d58-475d90a6080c/Everyone+Gets+Wet%21.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "The Dragon Balloon",
+  "meta": "Early reading · Imagination & colours",
+  "desc": "Una storia illustrata che invita i bambini a usare la fantasia e a parlare di colori, forme e avventure. Un’occasione per esercitare la lettura e descrivere i personaggi con parole semplici in inglese.",
+  "focus": "Reading · Colours · Storytelling",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/ff97fa2d-ba13-418f-8e2b-a8e43027f41d/The+Dragon+Balloon+Storybook+Cover.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Dad, Can You Do This?",
+  "meta": "Early reading · Family & actions",
+  "desc": "Una lettura illustrata per esercitare semplici domande in inglese, come “Can you do this?”, e imparare verbi che descrivono azioni quotidiane. I bambini possono ripetere le frasi e provare a rispondere usando “Yes, I can” e “No, I can’t”.",
+  "focus": "Reading · Action verbs · Can / Can’t",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6b33a235-42b9-4409-a33f-58a5ad345e30/Dad%2C+Can+You+Do+This_.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Spots!",
+  "meta": "Early reading · Health & feelings",
+  "desc": "Una storia illustrata per imparare parole legate al viso, alla salute e alle emozioni. I bambini possono osservare le immagini e descrivere ciò che vede il protagonista.",
+  "focus": "Reading · Face vocabulary · Feelings",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/79f7ace2-729d-4590-8ba6-b874e31d935c/Spots%21+A+Bathroom+Mirror+Mystery.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "No Tricks, Gran!",
+  "meta": "Early reading · Family & music",
+  "desc": "Una lettura divertente per esercitare il vocabolario della famiglia e della musica. I bambini possono descrivere le azioni dei personaggi e parlare delle loro abilità.",
+  "focus": "Reading · Family · Action verbs",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/0ab8f968-c9e3-431f-a071-31d30301084c/No+Tricks%2C+Gran%21.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Painting the Loft",
+  "meta": "Early reading · Colours & activities",
+  "desc": "Una storia illustrata per ripassare i colori, gli oggetti e le azioni quotidiane. I bambini possono osservare le immagini e raccontare che cosa fanno i personaggi.",
+  "focus": "Reading · Colours · Action verbs",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/82b6d1d5-0abc-401c-b9a4-dbcb816d5dcc/Painting+the+Loft.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "The Toys’ Party",
+  "meta": "Oxford Reading Tree · Story",
+  "desc": "Una festa speciale con tanti giocattoli! Una lettura allegra per riconoscere oggetti, descrivere i personaggi e parlare delle attività di una festa.",
+  "focus": "Reading · Toys · Party vocabulary",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/f0d40774-dca6-41af-ad66-448fb4a21193/The+Toys%E2%80%99+Party+Tea+Time.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Joan and the Moon",
+  "meta": "Phonics · Adventure",
+  "desc": "Joan parte per un’avventura in barca sotto la luce della luna. Una storia per esercitare i suoni inglesi e scoprire parole legate al mare e alla notte.",
+  "focus": "Phonics · Sea vocabulary · Reading aloud",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/f019b757-a087-4021-aba6-6eb543b71154/Joan+and+the+Moon_+Night+Sail.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Silver Foil Rocket",
+  "meta": "Oxford Reading Tree · Phonics",
+  "desc": "Un bambino costruisce un razzo con la carta argentata. Una lettura divertente per imparare parole sui materiali, sulle forme e sulle attività creative.",
+  "focus": "Phonics · Materials · Action verbs",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/850ad311-9f0f-4e57-9b1d-f5b6fe49c756/Silver+Foil+Rocket.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Can You See Me?",
+  "meta": "Oxford Reading Tree · Early reading",
+  "desc": "Un gioco a nascondino tra il verde del giardino! I bambini possono esercitare le domande semplici, osservare le immagini e descrivere dove si trovano i personaggi.",
+  "focus": "Reading · Questions · Nature vocabulary",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6720ba23-483f-4d09-ae40-da6f89a06bda/Can+You+See+Me_.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Leek Hotpot",
+  "meta": "Oxford Reading Tree · Phonics",
+  "desc": "Una piccola avventura in cucina per scoprire ingredienti, utensili e verbi legati alla preparazione del cibo.",
+  "focus": "Phonics · Food vocabulary · Cooking verbs",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/fcd75c5c-1999-4297-8a94-ac20acd09c19/Leek+Hotpot_+A+Cheery+Cooking+Adventure.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ },
+ {
+  "title": "Read with Dick and Jane",
+  "meta": "Classic reader · Early reading",
+  "desc": "Un classico della lettura inglese per principianti, con immagini e frasi semplici per esercitare il vocabolario quotidiano e acquisire sicurezza nella lettura.",
+  "focus": "Reading · Everyday vocabulary · Simple sentences",
+  "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/121b1d57-adc7-4e3a-a66e-0d1142b5ae13/Vintage+Read+With+Dick+and+Jane+Cover.png?format=750w",
+  "classes": [
+   "C1"
+  ],
+  "soon": true
+ }
+]);
