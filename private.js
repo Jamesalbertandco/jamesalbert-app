@@ -39,6 +39,12 @@ window.PRIVATE = {
       course: { en: "Online One-on-One", it: "Lezioni individuali online" },
       teacher: "Teacher James",
       codeHash: "2db7c2274b2dc4609246788f3b191d5423527ddfa9abf5828f7ffd5c984504e2"
+    },
+    michele: {
+      first: "Michele",
+      course: { en: "Private One-on-One", it: "Lezioni individuali" },
+      teacher: "Teacher James",
+      codeHash: "1c3c3b8a3a72a129496f853a8137649a035a9bc4de49c999de2fbbc34453c5dd"
     }
   },
 
