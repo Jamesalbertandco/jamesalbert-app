@@ -241,6 +241,14 @@ window.PRIVATE = {
   },
 
   items: [
+    { student: "michele", teacher: "Teacher James", date: "2026-12-29",
+      title: { en: "Reading Large Numbers in English", it: "Leggere i numeri grandi in inglese" },
+      note:  { en: "Read each number aloud in English. Page 1 shows you how. Then practise the numbers on page 2, slowly at first, then with confidence.",
+               it: "Leggi ogni numero ad alta voce in inglese. La pagina 1 ti mostra come fare. Poi esercitati con i numeri di pagina 2, prima lentamente e poi con sicurezza." },
+      due:   { en: "Due: Saturday 9 January", it: "Da consegnare: sabato 9 gennaio" },
+      image: "/homework/private/9043a803/2026-12-29-reading-large-numbers-cover.jpg",
+      file:  "/homework/private/9043a803/2026-12-29-reading-large-numbers.pdf" },
+
     { student: "alide", teacher: "Teacher James", date: "2026-12-16",
       title: { en: "Around the City – Vocabulary Flashcards", it: "In città – Flashcard di vocabolario" },
       note:  { en: "Travel vocabulary: practise the 12 flashcards. Look at each picture, say the word out loud, then listen and check.",
