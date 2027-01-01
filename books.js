@@ -149,7 +149,7 @@ window.READER_BOOKS = {
   "pages": 16,
   "w": 1024,
   "h": 1536,
-  "v": 4
+  "v": 5
  },
  "where-is-pip": {
   "title": "Where Is Pip?",
