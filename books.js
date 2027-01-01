@@ -1,4 +1,4 @@
-// Books shown in the jamesalbert® flipbook reader (reader.html?book=<id>). Pages: books/<id>/p-1.jpg …
+// Books shown in the jamesalbert® flipbook reader (reader.html?book=<id>). Pages: books/<id>/p-1.jpg …, or "pdf": one file per book (long classics).
 window.READER_BOOKS = {
  "red-ball": {
   "title": "The Red Ball",
@@ -190,5 +190,37 @@ window.READER_BOOKS = {
   "w": 1839,
   "h": 2600,
   "v": 1
- }
+ },
+ "oliver-twist": {"title": "Oliver Twist", "sub": "Charles Dickens", "pages": 641, "w": 322.53, "h": 483.8, "pdf": "books/classics/oliver-twist.pdf"},
+ "gullivers-travels": {"title": "Gulliver’s Travels", "sub": "Jonathan Swift", "pages": 383, "w": 322.53, "h": 483.8, "pdf": "books/classics/gullivers-travels.pdf"},
+ "frankenstein": {"title": "Frankenstein", "sub": "Mary Shelley", "pages": 277, "w": 322.53, "h": 483.8, "pdf": "books/classics/frankenstein.pdf"},
+ "around-the-world": {"title": "Around the World in Eighty Days", "sub": "Jules Verne", "pages": 279, "w": 322.53, "h": 483.8, "pdf": "books/classics/around-the-world.pdf"},
+ "anne-of-green-gables": {"title": "Anne of Green Gables", "sub": "L. M. Montgomery", "pages": 385, "w": 322.53, "h": 483.8, "pdf": "books/classics/anne-of-green-gables.pdf"},
+ "grimms-fairy-tales": {"title": "Grimm’s Fairy Tales", "sub": "Brothers Grimm", "pages": 373, "w": 322.53, "h": 483.8, "pdf": "books/classics/grimms-fairy-tales.pdf"},
+ "treasure-island": {"title": "Treasure Island", "sub": "Robert Louis Stevenson", "pages": 266, "w": 322.53, "h": 483.8, "pdf": "books/classics/treasure-island.pdf"},
+ "robin-hood": {"title": "Robin Hood", "sub": "Howard Pyle", "pages": 395, "w": 322.53, "h": 483.8, "pdf": "books/classics/robin-hood.pdf"},
+ "robinson-crusoe": {"title": "Robinson Crusoe", "sub": "Daniel Defoe", "pages": 393, "w": 322.53, "h": 483.8, "pdf": "books/classics/robinson-crusoe.pdf"},
+ "andersens-fairy-tales": {"title": "Andersen’s Fairy Tales", "sub": "Hans Christian Andersen", "pages": 200, "w": 322.53, "h": 483.8, "pdf": "books/classics/andersens-fairy-tales.pdf"},
+ "emma": {"title": "Emma", "sub": "Jane Austen", "pages": 593, "w": 322.53, "h": 483.8, "pdf": "books/classics/emma.pdf"},
+ "northanger-abbey": {"title": "Northanger Abbey", "sub": "Jane Austen", "pages": 287, "w": 323.04, "h": 484.08, "pdf": "books/classics/northanger-abbey.pdf"},
+ "jane-eyre": {"title": "Jane Eyre", "sub": "Charlotte Brontë", "pages": 691, "w": 322.53, "h": 483.8, "pdf": "books/classics/jane-eyre.pdf"},
+ "great-expectations": {"title": "Great Expectations", "sub": "Charles Dickens", "pages": 778, "w": 322.56, "h": 483.84, "pdf": "books/classics/great-expectations.pdf"},
+ "twelve-years-a-slave": {"title": "Twelve Years a Slave", "sub": "Solomon Northup", "pages": 217, "w": 612.0, "h": 792.0, "pdf": "books/classics/twelve-years-a-slave.pdf"},
+ "persuasion": {"title": "Persuasion", "sub": "Jane Austen", "pages": 303, "w": 322.53, "h": 483.8, "pdf": "books/classics/persuasion.pdf"},
+ "ulysses": {"title": "Ulysses", "sub": "James Joyce", "pages": 1047, "w": 322.53, "h": 483.8, "pdf": "books/classics/ulysses.pdf"},
+ "the-prince": {"title": "The Prince", "sub": "Niccolò Machiavelli", "pages": 194, "w": 322.53, "h": 483.8, "pdf": "books/classics/the-prince.pdf"},
+ "swanns-way": {"title": "Swann’s Way", "sub": "Marcel Proust", "pages": 657, "w": 322.53, "h": 483.8, "pdf": "books/classics/swanns-way.pdf"},
+ "brothers-karamazov": {"title": "The Brothers Karamazov", "sub": "Fyodor Dostoevsky", "pages": 1313, "w": 322.53, "h": 483.8, "pdf": "books/classics/brothers-karamazov.pdf"},
+ "jekyll-and-hyde": {"title": "The Strange Case of Dr Jekyll and Mr Hyde", "sub": "Robert Louis Stevenson", "pages": 95, "w": 322.53, "h": 483.8, "pdf": "books/classics/jekyll-and-hyde.pdf"},
+ "sleepy-hollow": {"title": "The Legend of Sleepy Hollow", "sub": "Washington Irving", "pages": 43, "w": 322.53, "h": 483.8, "pdf": "books/classics/sleepy-hollow.pdf"},
+ "the-jungle-book": {"title": "The Jungle Book", "sub": "Rudyard Kipling", "pages": 189, "w": 322.53, "h": 483.8, "pdf": "books/classics/the-jungle-book.pdf"},
+ "the-metamorphosis": {"title": "The Metamorphosis", "sub": "Franz Kafka", "pages": 77, "w": 322.53, "h": 483.8, "pdf": "books/classics/the-metamorphosis.pdf"},
+ "moby-dick": {"title": "Moby-Dick", "sub": "Herman Melville", "pages": 861, "w": 322.53, "h": 483.8, "pdf": "books/classics/moby-dick.pdf"},
+ "the-time-machine": {"title": "The Time Machine", "sub": "H. G. Wells", "pages": 119, "w": 322.53, "h": 483.8, "pdf": "books/classics/the-time-machine.pdf"},
+ "women-in-love": {"title": "Women in Love", "sub": "D. H. Lawrence", "pages": 716, "w": 322.53, "h": 483.8, "pdf": "books/classics/women-in-love.pdf"},
+ "the-odyssey": {"title": "The Odyssey", "sub": "Homer", "pages": 443, "w": 322.53, "h": 483.8, "pdf": "books/classics/the-odyssey.pdf"},
+ "tender-is-the-night": {"title": "Tender Is the Night", "sub": "F. Scott Fitzgerald", "pages": 458, "w": 322.53, "h": 483.8, "pdf": "books/classics/tender-is-the-night.pdf"},
+ "wuthering-heights": {"title": "Wuthering Heights", "sub": "Emily Brontë", "pages": 427, "w": 322.53, "h": 483.8, "pdf": "books/classics/wuthering-heights.pdf"},
+ "scarlet-pimpernel": {"title": "The Scarlet Pimpernel", "sub": "Baroness Orczy", "pages": 343, "w": 322.53, "h": 483.8, "pdf": "books/classics/scarlet-pimpernel.pdf"},
+ "pride-and-prejudice": {"title": "Pride and Prejudice", "sub": "Jane Austen", "pages": 479, "w": 322.53, "h": 483.8, "pdf": "books/classics/pride-and-prejudice.pdf"}
 };

@@ -32,6 +32,10 @@
   #zoom.on{display:block}
   #zoom img{width:180%;max-width:none;display:block}
   @media (min-width:900px){#zoom img{width:100%}}
+  #jump{display:none;width:min(560px,calc(100% - 48px));margin:8px auto 0;accent-color:var(--gold);height:22px;cursor:pointer}
+  #jump.on{display:block}
+  #book img.fit{object-fit:contain}
+  #book img:not([src]){visibility:hidden}
   #zoom button{position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
   #book img,#zoom img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
   body{-webkit-user-select:none;user-select:none}
@@ -47,6 +51,7 @@
 </header>
 <div id="stage"><div id="book"></div><div class="hint" id="hint">Swipe or tap the page corner to turn</div></div>
 <div id="zoom"><button aria-label="Close">✕</button><img alt=""></div>
+<input type="range" id="jump" min="1" value="1" aria-label="Go to page">
 <div class="bar">
   <button id="prev" aria-label="Previous page">‹</button>
   <span id="count"></span>
@@ -55,7 +60,9 @@
 <script src="lib/page-flip.browser.js"></script>
 <script src="books.js"></script>
 <script>
-// jamesalbert® flipbook reader. Books are folders of page images listed in books.js: books/<id>/p-1.jpg …
+// jamesalbert® flipbook reader. Books are listed in books.js and come in two kinds:
+//  - folders of page images: books/<id>/p-1.jpg …
+//  - "pdf": one file per book (the long classics); each page is drawn when the reader gets near it.
 const id = new URLSearchParams(location.search).get('book') || 'red-ball';
 const B = (window.READER_BOOKS || {})[id];
 const IT = /^it/.test((new URLSearchParams(location.search).get('lang')) || (localStorage.getItem('ja-lang') || navigator.language || ''));
@@ -97,25 +104,64 @@ function playFlip() {
 ['pointerdown', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, () => { loadSound(); if (ctx && ctx.state === 'suspended') ctx.resume(); }, {once: true, passive: true}));
 sndBtn.onclick = () => { soundOn = !soundOn; localStorage.setItem('ja-flip-sound', soundOn ? 'on' : 'off'); setBtn(); if (soundOn) playFlip(); };
 
+// Long classics: open the book's file and draw pages on demand, keeping only the nearby ones in memory.
+let pdfDoc = null; const drawn = new Map(), drawing = new Map(); let pageCss = 600, drawQueue = Promise.resolve();
+function openPdf() {
+  return pdfDoc || (pdfDoc = import('./lib/pdfjs/pdf.min.mjs').then(lib => {
+    lib.GlobalWorkerOptions.workerSrc = 'lib/pdfjs/pdf.worker.min.mjs';
+    return lib.getDocument({url: B.pdf, disableRange: true, isEvalSupported: false}).promise;
+  }));
+}
+async function drawPage(i, cssW) {
+  const page = await (await openPdf()).getPage(i + 1), v1 = page.getViewport({scale: 1});
+  const vp = page.getViewport({scale: Math.min(cssW * Math.min(devicePixelRatio || 1, 3), 2200) / v1.width});
+  const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+  await page.render({canvasContext: cv.getContext('2d', {alpha: false}), viewport: vp}).promise;
+  const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.92));
+  cv.width = cv.height = 0; page.cleanup();
+  return URL.createObjectURL(blob);
+}
+function pdfPage(i) {
+  if (drawn.has(i)) return Promise.resolve(drawn.get(i));
+  if (!drawing.has(i)) {
+    const job = drawQueue.then(() => pf && Math.abs(i - pf.getCurrentPageIndex()) > 8 ? null : drawPage(i, pageCss));
+    drawing.set(i, job.then(u => { if (u) drawn.set(i, u); return u; }).finally(() => drawing.delete(i)));
+    drawQueue = job.catch(() => {});
+  }
+  return drawing.get(i);
+}
+const pageKey = 'ja-page-' + id;
+const savedPage = () => { try { return B.pdf ? +localStorage.getItem(pageKey) || 1 : 1; } catch (e) { return 1; } };
+
 const pageUrl = i => `books/${id}/p-${i + 1}.jpg${B.v ? '?v=' + B.v : ''}`;
 
 // Zoom: open the current page full size; scroll and pinch to read the small print.
 const zoomBox = document.getElementById('zoom');
-document.getElementById('zbtn').onclick = () => { zoomBox.querySelector('img').src = pageUrl(pf.getCurrentPageIndex()); zoomBox.classList.add('on'); zoomBox.scrollTo(0, 0); };
+let zoomUrl = null;
+document.getElementById('zbtn').onclick = () => {
+  const i = pf.getCurrentPageIndex(), im = zoomBox.querySelector('img');
+  if (B.pdf) {
+    im.src = drawn.get(i) || '';
+    drawPage(i, Math.max(innerWidth, 900)).then(u => { if (zoomUrl) URL.revokeObjectURL(zoomUrl); zoomUrl = u; if (pf.getCurrentPageIndex() === i) im.src = u; }).catch(() => {});
+  } else im.src = pageUrl(i);
+  zoomBox.classList.add('on'); zoomBox.scrollTo(0, 0);
+};
 zoomBox.querySelector('button').onclick = () => zoomBox.classList.remove('on');
 
 // Size the book to fit the screen: one page on a phone held upright, an open double page otherwise.
 const stage = document.getElementById('stage');
-let pf;
+const jump = document.getElementById('jump');
+let pf, ahead;
 function build() {
-  const headerH = document.querySelector('header').offsetHeight, barH = document.querySelector('.bar').offsetHeight;
+  const headerH = document.querySelector('header').offsetHeight, barH = document.querySelector('.bar').offsetHeight + (jump.classList.contains('on') ? jump.offsetHeight + 8 : 0);
   const availH = window.innerHeight - headerH - barH - 16, availW = window.innerWidth - 20;
   const portrait = availW / availH < 1.1;
   let pageH = availH, pageW = pageH * B.w / B.h;
   const spreadW = portrait ? pageW : pageW * 2;
   if (spreadW > availW) { const k = availW / spreadW; pageW *= k; pageH *= k; }
   stage.style.height = availH + 'px';
-  const startQ = Math.max(0, Math.min(B.pages - 1, (+new URLSearchParams(location.search).get('page') || 1) - 1));
+  const startQ = Math.max(0, Math.min(B.pages - 1, (+new URLSearchParams(location.search).get('page') || savedPage()) - 1));
+  pageCss = pageW;
   const start = pf ? pf.getCurrentPageIndex() : startQ;
   if (pf) { pf.destroy(); stage.insertAdjacentHTML('afterbegin', '<div id="book"></div>'); }
   pf = new St.PageFlip(document.getElementById('book'), {
@@ -125,16 +171,25 @@ function build() {
   });
   // Pages as real <img> elements (not a canvas), so text stays sharp on high-resolution phone screens.
   const bookEl = document.getElementById('book');
-  bookEl.innerHTML = Array.from({length: B.pages}, (_, i) => `<div class="pg" data-density="soft"><img ${i < 4 ? 'src' : 'data-src'}="${pageUrl(i)}" alt="" decoding="async"></div>`).join('');
+  bookEl.innerHTML = Array.from({length: B.pages}, (_, i) => `<div class="pg" data-density="soft"><img ${B.pdf ? 'class="fit"' : `${i < 4 ? 'src' : 'data-src'}="${pageUrl(i)}"`} alt="" decoding="async"></div>`).join('');
   pf.loadFromHTML(bookEl.querySelectorAll('.pg'));
   // Get the next pages ready (downloaded and decoded) before they turn, so flips stay smooth.
   const imgs = [...bookEl.querySelectorAll('img')];
-  const ready = i => { const im = imgs[i]; if (!im) return Promise.resolve(); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
-  const ahead = () => { const c = pf.getCurrentPageIndex(); for (let k = c - 2; k <= c + 5; k++) if (k >= 0) ready(k); };
+  const ready = i => { const im = imgs[i]; if (!im) return Promise.resolve();
+    if (B.pdf) return pdfPage(i).then(u => { if (!u) return; if (im.src !== u) im.src = u; return im.decode().catch(() => {}); });
+    if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } return im.decode ? im.decode().catch(() => {}) : Promise.resolve(); };
+  ahead = () => { const c = pf.getCurrentPageIndex(); 
+    if (!B.pdf) { for (let k = c - 2; k <= c + 5; k++) if (k >= 0) ready(k); return; }
+    [0, 1, 2, 3, -1, -2, 4, 5].forEach(d => { if (c + d >= 0) ready(c + d).catch(() => {}); });
+    for (const [k, u] of drawn) if (Math.abs(k - c) > 14) { imgs[k].removeAttribute('src'); URL.revokeObjectURL(u); drawn.delete(k); }
+  };
   // Then quietly load the rest of the book, one page at a time.
   const trickle = (k = 4) => { if (k < imgs.length) ready(k).then(() => setTimeout(() => trickle(k + 1), 120)); };
   setTimeout(() => stage.classList.add('ready'), 2500);
-  Promise.all([0, 1, 2].map(ready)).then(() => { stage.classList.add('ready'); setTimeout(() => trickle(), 600); });
+  if (B.pdf) ready(start).then(() => stage.classList.add('ready')).catch(() => {
+    const h = document.getElementById('hint'); h.style.opacity = 1; h.textContent = IT ? 'Il libro non si apre. Controlla la connessione e riprova.' : 'This book won’t open. Check your connection and try again.'; stage.classList.add('ready');
+  });
+  else Promise.all([0, 1, 2].map(ready)).then(() => { stage.classList.add('ready'); setTimeout(() => trickle(), 600); });
   pf.on('init', () => { update(); ahead(); });
   pf.on('changeState', e => { if (e.data === 'user_fold' || e.data === 'fold_corner') ahead(); });
   pf.on('flip', () => { update(); ahead(); document.getElementById('hint').style.opacity = 0; });
@@ -147,9 +202,15 @@ function update() {
   const i = pf.getCurrentPageIndex(), n = pf.getPageCount();
   count.textContent = `${i + 1} / ${n}`;
   prev.disabled = i === 0; next.disabled = i >= n - 1;
+  if (B.pdf) { jump.value = i + 1; try { localStorage.setItem(pageKey, i + 1); } catch (e) {} }
+}
+if (B.pdf) {
+  jump.max = B.pages; jump.classList.add('on');
+  jump.oninput = () => { count.textContent = `${jump.value} / ${B.pages}`; };
+  jump.onchange = () => { pf.turnToPage(jump.value - 1); update(); ahead(); };
 }
 build();
-let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 300); });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (B.pdf) { drawn.forEach(u => URL.revokeObjectURL(u)); drawn.clear(); } build(); }, 300); });
 prev.onclick = () => pf.flipPrev();
 next.onclick = () => pf.flipNext();
 document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') pf.flipNext(); if (e.key === 'ArrowLeft') pf.flipPrev(); if (e.key === 'Escape') { if (zoomBox.classList.contains('on')) zoomBox.classList.remove('on'); else close(); } });

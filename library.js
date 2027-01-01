@@ -1902,7 +1902,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · British literature · Past Simple",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/98a5cf6c-dbae-4337-9de0-c9ef6def1c79/Oliver+Twist_+A+Victorian+Chase.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/qwmn/"
+  "flip": "oliver-twist", "link": "https://books.jamesalbert.it/books/qwmn/"
  },
  {
   "classes": [
@@ -1918,7 +1918,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Adventure · Descriptive language",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/c4e6b9c5-b157-47de-94f0-9d11ba760b5d/Gulliver%E2%80%99s+Travels_+Skybound+Encounter.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/vfbr/"
+  "flip": "gullivers-travels", "link": "https://books.jamesalbert.it/books/vfbr/"
  },
  {
   "classes": [
@@ -1934,7 +1934,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Literature · Science vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/d45bfa49-b008-404a-9791-ddcfc144b533/Frankenstein_+Stormbound+Monster.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/fgiw/"
+  "flip": "frankenstein", "link": "https://books.jamesalbert.it/books/fgiw/"
  },
  {
   "classes": [
@@ -1950,7 +1950,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Travel · Geography",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/3afe184d-adfc-4983-b371-f58a461117e8/Around+the+World+in+Eighty+Days+Balloon+Adventure.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/ybee/"
+  "flip": "around-the-world", "link": "https://books.jamesalbert.it/books/ybee/"
  },
  {
   "classes": [
@@ -1966,7 +1966,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Feelings · Friendship",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/6717f3da-8eda-442e-a7b7-89bcec4312a5/Anne+of+Green+Gables_+Garden+Portrait.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/tmnt/"
+  "flip": "anne-of-green-gables", "link": "https://books.jamesalbert.it/books/tmnt/"
  },
  {
   "classes": [
@@ -1982,7 +1982,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Fairy-tale vocabulary · Storytelling",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/7e7c6f86-806b-41bf-a43a-26b03c312054/Grimm%E2%80%99s+Fairy+Tales_+Enchanted+Cottage.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/evnn/"
+  "flip": "grimms-fairy-tales", "link": "https://books.jamesalbert.it/books/evnn/"
  },
  {
   "classes": [
@@ -1998,7 +1998,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Adventure · Sea vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/4dae4e58-9469-4114-b0e5-ca123af66434/Treasure+Island_+Pirate+on+the+High+Seas.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/pkhf/"
+  "flip": "treasure-island", "link": "https://books.jamesalbert.it/books/pkhf/"
  },
  {
   "classes": [
@@ -2014,7 +2014,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Legends · History",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/b964ac50-16ab-4aaa-b47c-471f094ecb58/Robin+Hood_+Archer+of+Sherwood.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/xsad/"
+  "flip": "robin-hood", "link": "https://books.jamesalbert.it/books/xsad/"
  },
  {
   "classes": [
@@ -2030,7 +2030,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Nature · Survival vocabulary",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/2ec28dd0-81b4-4f71-80b1-85401479beed/Robinson+Crusoe_+Island+Survivor.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/wgpy/"
+  "flip": "robinson-crusoe", "link": "https://books.jamesalbert.it/books/wgpy/"
  },
  {
   "classes": [
@@ -2046,7 +2046,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Emotions · Storytelling",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/997d5f1f-5599-413b-bcc1-293357681556/Andersen%E2%80%99s+Fairy+Tales_+The+Ugly+Duckling.png?format=2500w",
-  "link": "https://books.jamesalbert.it/books/omju/"
+  "flip": "andersens-fairy-tales", "link": "https://books.jamesalbert.it/books/omju/"
  },
  {
   "classes": [
@@ -2060,7 +2060,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Relationships · British literature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/cc7b09af-fd61-4043-bdf6-5d2454b75aca/Screenshot+2026-11-03+at+9.16.55%E2%80%AFPM.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/mled/"
+  "flip": "emma", "link": "https://books.jamesalbert.it/books/mled/"
  },
  {
   "classes": [
@@ -2075,7 +2075,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Gothic fiction · British literature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/cca78fb0-e894-43f7-8719-7c73fef077ba/Northanger+Abbey+Regency+Cover.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/ssus/"
+  "flip": "northanger-abbey", "link": "https://books.jamesalbert.it/books/ssus/"
  },
  {
   "classes": [
@@ -2090,7 +2090,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Identity · Victorian literature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/70b3bb0a-bf9c-43f0-8660-653f15efe3a4/Screenshot+2026-11-03+at+9.11.12%E2%80%AFPM.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/wkjo/"
+  "flip": "jane-eyre", "link": "https://books.jamesalbert.it/books/wkjo/"
  },
  {
   "classes": [
@@ -2104,7 +2104,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Social class · Victorian literature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/7cdcab32-b9fa-4051-9091-ebf87da2c336/Great+Expectations+by+Charles+Dickens.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/xxmi/"
+  "flip": "great-expectations", "link": "https://books.jamesalbert.it/books/xxmi/"
  },
  {
   "classes": [
@@ -2118,7 +2118,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · American history · Human rights",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/cea5ab4c-f9e6-4d59-b2e1-47c108d9ee2b/Classic+Twelve+Years+a+Slave+Book+Cover.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/etpq/"
+  "flip": "twelve-years-a-slave", "link": "https://books.jamesalbert.it/books/etpq/"
  },
  {
   "classes": [
@@ -2132,7 +2132,7 @@ window.LIBRARY = [
   },
   "focus": "Reading · Relationships · British literature",
   "image": "https://images.squarespace-cdn.com/content/v1/6a7c915a0c696149d4ca5023/2be990e9-17a6-4998-849c-fa9c45876148/Persuasion_+Regency+Garden+Romance.png?format=750w",
-  "link": "https://books.jamesalbert.it/books/fxoj/"
+  "flip": "persuasion", "link": "https://books.jamesalbert.it/books/fxoj/"
  },
 {
  "classes": [
@@ -2146,7 +2146,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/ulysses.webp",
- "link": "https://books.jamesalbert.it/books/ddmt/"
+ "flip": "ulysses", "link": "https://books.jamesalbert.it/books/ddmt/"
 },
 {
  "classes": [
@@ -2160,7 +2160,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/the-prince.webp",
- "link": "https://books.jamesalbert.it/books/ferh/"
+ "flip": "the-prince", "link": "https://books.jamesalbert.it/books/ferh/"
 },
 {
  "classes": [
@@ -2174,7 +2174,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/swanns-way.webp",
- "link": "https://books.jamesalbert.it/books/golp/"
+ "flip": "swanns-way", "link": "https://books.jamesalbert.it/books/golp/"
 },
 {
  "classes": [
@@ -2188,7 +2188,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/brothers-karamazov.webp",
- "link": "https://books.jamesalbert.it/books/ymbr/"
+ "flip": "brothers-karamazov", "link": "https://books.jamesalbert.it/books/ymbr/"
 },
 {
  "classes": [
@@ -2202,7 +2202,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/jekyll-and-hyde.webp",
- "link": "https://books.jamesalbert.it/books/tktu/"
+ "flip": "jekyll-and-hyde", "link": "https://books.jamesalbert.it/books/tktu/"
 },
 {
  "classes": [
@@ -2216,7 +2216,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/sleepy-hollow.webp",
- "link": "https://books.jamesalbert.it/books/kuym/"
+ "flip": "sleepy-hollow", "link": "https://books.jamesalbert.it/books/kuym/"
 },
 {
  "classes": [
@@ -2230,7 +2230,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/the-jungle-book.webp",
- "link": "https://books.jamesalbert.it/books/wehx/"
+ "flip": "the-jungle-book", "link": "https://books.jamesalbert.it/books/wehx/"
 },
 {
  "classes": [
@@ -2244,7 +2244,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/the-metamorphosis.webp",
- "link": "https://books.jamesalbert.it/books/xwqz/"
+ "flip": "the-metamorphosis", "link": "https://books.jamesalbert.it/books/xwqz/"
 },
 {
  "classes": [
@@ -2258,7 +2258,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/moby-dick.webp",
- "link": "https://books.jamesalbert.it/books/vqpm/"
+ "flip": "moby-dick", "link": "https://books.jamesalbert.it/books/vqpm/"
 },
 {
  "classes": [
@@ -2272,7 +2272,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/the-time-machine.webp",
- "link": "https://books.jamesalbert.it/books/ozfl/"
+ "flip": "the-time-machine", "link": "https://books.jamesalbert.it/books/ozfl/"
 },
 {
  "classes": [
@@ -2286,7 +2286,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/women-in-love.webp",
- "link": "https://books.jamesalbert.it/books/trir/"
+ "flip": "women-in-love", "link": "https://books.jamesalbert.it/books/trir/"
 },
 {
  "classes": [
@@ -2300,7 +2300,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/the-odyssey.webp",
- "link": "https://books.jamesalbert.it/books/wsug/"
+ "flip": "the-odyssey", "link": "https://books.jamesalbert.it/books/wsug/"
 },
 {
  "classes": [
@@ -2314,7 +2314,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/tender-is-the-night.webp",
- "link": "https://books.jamesalbert.it/books/qvpt/"
+ "flip": "tender-is-the-night", "link": "https://books.jamesalbert.it/books/qvpt/"
 },
 {
  "classes": [
@@ -2328,7 +2328,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/wuthering-heights.webp",
- "link": "https://books.jamesalbert.it/books/kliq/"
+ "flip": "wuthering-heights", "link": "https://books.jamesalbert.it/books/kliq/"
 },
 {
  "classes": [
@@ -2343,7 +2343,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/scarlet-pimpernel.webp",
- "link": "https://books.jamesalbert.it/books/sdgp/"
+ "flip": "scarlet-pimpernel", "link": "https://books.jamesalbert.it/books/sdgp/"
 },
 {
  "classes": [
@@ -2358,7 +2358,7 @@ window.LIBRARY = [
  },
  "focus": "Reading · British & world literature",
  "image": "images/books/pride-and-prejudice.webp",
- "link": "https://books.jamesalbert.it/books/yncc/"
+ "flip": "pride-and-prejudice", "link": "https://books.jamesalbert.it/books/yncc/"
 }
 ];
 

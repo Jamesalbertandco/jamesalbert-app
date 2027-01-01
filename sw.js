@@ -6,15 +6,16 @@ importScripts("https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js");
 //  - MEDIA: pictures, fonts and practice audio that live on other sites (Squarespace, Google Fonts,
 //    jamesalbert.it/s/...). Saved the first time they're seen, so they also work with no internet.
 // Bump the version number after big changes so phones pick up the new files.
-const CACHE = 'ja-app-v154';
+const CACHE = 'ja-app-v155';
 const MEDIA = 'ja-media-v1';
+const BOOKS = 'ja-books-v1';  // classics opened in the reader: kept after the first read, so they also open offline
 const MEDIA_MAX = 400; // most items kept in MEDIA; the oldest are removed first
 
 const FILES = [
   '/', '/index.html', '/manifest.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
   '/articles.js', '/dispatch.js', '/homework.js', '/team.js', '/hub.js', '/library.js', '/videos.js',
-  '/leveltest.js', '/club.js', '/register.js', '/practice.js', '/tower.js', '/rsvp.js', '/chat-nudge.js', '/private.js', '/reader.html', '/books.js', '/lib/page-flip.browser.js', '/audio/page-turn-e.mp3',
+  '/leveltest.js', '/club.js', '/register.js', '/practice.js', '/tower.js', '/rsvp.js', '/chat-nudge.js', '/private.js', '/reader.html', '/books.js', '/lib/page-flip.browser.js', '/lib/pdfjs/pdf.min.mjs', '/lib/pdfjs/pdf.worker.min.mjs', '/audio/page-turn-e.mp3',
   '/images/crest-176.png', '/images/crest-640.png', '/images/wordmark-cream.png', '/images/union-flag.svg',
   '/images/flag-fabric.jpg', '/images/kids-banner.jpg', '/images/parlo-inglese.jpg', '/images/social-group.jpg'
 ];
@@ -32,7 +33,7 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MEDIA).map(k => caches.delete(k)))));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== MEDIA && k !== BOOKS).map(k => caches.delete(k)))));
   self.clients.claim();
 });
 
@@ -44,6 +45,17 @@ async function trimMedia() {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
+
+  // 0. Classics in the reader: saved copy first; downloaded once.
+  if (u.origin === location.origin && /^\/books\/classics\/.+\.pdf$/.test(u.pathname)) {
+    e.respondWith(caches.open(BOOKS).then(async c => {
+      const hit = await c.match(e.request.url); if (hit) return hit;
+      const r = await fetch(e.request.url);
+      if (r.ok && r.status === 200) e.waitUntil(c.put(e.request.url, r.clone()).catch(() => {}));
+      return r;
+    }));
+    return;
+  }
 
   // 1a. Our own audio files (e.g. audio/kitchen/...): players ask for parts of the file, so use the
   //     internet when there is one and keep one full copy for offline use.
