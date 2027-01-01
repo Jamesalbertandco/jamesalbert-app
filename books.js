@@ -147,9 +147,9 @@ window.READER_BOOKS = {
   "title": "The Garden Mystery",
   "sub": "jamesalbert® Early Readers",
   "pages": 16,
-  "w": 1293,
-  "h": 2200,
-  "v": 3
+  "w": 1024,
+  "h": 1536,
+  "v": 4
  },
  "where-is-pip": {
   "title": "Where Is Pip?",
