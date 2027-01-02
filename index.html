@@ -758,13 +758,13 @@ const CONFIG = {
       where:"Via Piave 2, San Michele al Tagliamento",
       note:{en:"The children make a handmade card with a little poem in English – to recite to their family at home.",
             it:"I bambini preparano un biglietto fatto a mano con una piccola poesia in inglese, da recitare alla famiglia a casa."} },
-    { day:"6", mon:{en:"FEB", it:"FEB"}, date:"2027-02-13", img:"images/event-parentmeet.jpg", pos:"center 25%",
+    { day:"6", mon:{en:"FEB", it:"FEB"}, date:"2027-02-26", img:"images/event-parentmeet.jpg", pos:"center 25%",
       title:{en:"Parent–Teacher Meetings", it:"Colloqui genitori–insegnanti"},
-      when:{en:"Saturdays 6 & 13 February · 9:00–14:00 in person · Online on weekdays", it:"Sabato 6 e 13 febbraio · 9:00–14:00 in sede · Online durante la settimana"},
+      when:{en:"In person: Saturdays 6 & 13 February, 13:00–15:00 · Online: Mon–Fri 1–26 February, 9:00–17:00 · 20 minutes", it:"In sede: sabato 6 e 13 febbraio, 13:00–15:00 · Online: lun–ven 1–26 febbraio, 9:00–17:00 · 20 minuti"},
       where:"Via Piave 2, San Michele al Tagliamento",
       note:{en:"Book a private slot with your child's teacher to talk about their progress. We'll also show you the app, the student hub and homework.",
             it:"Prenota un colloquio privato con l'insegnante di tuo figlio per parlare dei suoi progressi. Ti mostreremo anche l'app, l'area studenti e i compiti."},
-      soon:{en:"Booking opens soon", it:"Prenotazioni a breve"} },
+      book:{url:"https://app.acuityscheduling.com/schedule.php?owner=40127847&appointmentType=category:Colloqui%20genitori%E2%80%93insegnanti%20%2F%20Parent%E2%80%93Teacher%20Meetings", label:{en:"Book a meeting", it:"Prenota un colloquio"}} },
     { day:"4", mon:{en:"MAR", it:"MAR"}, date:"2027-03-04", img:"images/event-bookday.jpg", pos:"center 40%",
       title:{en:"World Book Day", it:"Giornata Mondiale del Libro"},
       when:{en:"Thursday 4 March", it:"Giovedì 4 marzo"},
@@ -1109,6 +1109,7 @@ function renderHome(){
         <div><h4>${esc(T(e.title))}</h4><div class="meta">${esc(T(e.when))}<br>${esc(T(e.where))}${e.note ? `<br><em>${esc(T(e.note))}</em>` : ''}</div></div></div>
       ${e.rsvp ? `<button class="rsvp" type="button" onclick="rsvpOpen(${i})">${esc(T(TEXT.rsvp))}</button>`
         : e.link ? `<a class="rsvp" href="${esc(e.link.url)}" target="_blank" rel="noopener">${esc(T(e.link.label))}</a>`
+        : e.book ? `<button class="rsvp" type="button" onclick="openBook('${esc(e.book.url)}','${esc(T(e.book.label))}')">${esc(T(e.book.label))}</button>`
         : e.soon ? `<button class="rsvp" type="button" disabled style="opacity:.5;cursor:default">${esc(T(e.soon))}</button>` : ''}</div>`).join('');
   document.getElementById('eventsSec').style.display = ev.length ? '' : 'none';
   document.getElementById('socials').innerHTML = Object.entries(CONFIG.social).map(([k,u]) =>
